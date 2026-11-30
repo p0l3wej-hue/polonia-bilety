@@ -1,0 +1,37 @@
+# GitHub Actions: co 15 min uruchamia polonia_bilety.py i zapisuje dane do folderu data/ w repozytorium.
+name: Polonia bilety
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: polonia-bilety
+  cancel-in-progress: false
+
+jobs:
+  pomiar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pomiar
+        env:
+          TZ: Europe/Warsaw
+          POLONIA_DANE: data
+        run: python polonia_bilety.py
+      - name: Zapis do repozytorium
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git commit -m "Pomiar $(TZ=Europe/Warsaw date +'%Y-%m-%d %H:%M')" || exit 0
+          git pull --rebase
+          git push
