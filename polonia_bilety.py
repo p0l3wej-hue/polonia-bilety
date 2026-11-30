@@ -8,11 +8,17 @@ Przy każdym uruchomieniu (co 15 min z Harmonogramu zadań):
   polonia_mecze.csv   – jeden wiersz na mecz (odświeżany przy każdym uruchomieniu)
 
 Co 3 godziny (i od razu, gdy na stronie pojawi się nowy mecz) skrypt dociąga kontekst:
-  - tabelę Betclic I ligi z 90minut.pl -> pozycje i punkty Polonii i rywala (zamrażane w chwili startu meczu),
-    każdą zmianę tabeli zapisuje do polonia_tabela_historia.csv
-  - renomę rywala z tabeli wszech czasów Ekstraklasy (Wikipedia) -> renoma_klubow.csv, odświeżana co pół roku
+  - terminarz i wyniki I ligi z 90minut.pl -> kolejka, wynik, frekwencja, tabela przed kolejką
+    (odtworzona z wyników), forma Polonii i rywala z 5 ostatnich meczów;
+    każda zmiana oficjalnej tabeli trafia do polonia_tabela_historia.csv
+  - terminarz Ekstraklasy -> czy Legia gra tego dnia (dom/wyjazd, godzina)
+  - renomę rywala z tabeli wszech czasów Ekstraklasy (Wikipedia) -> renoma_klubow.csv (co pół roku)
+  - odległość miasta rywala od Warszawy (geokodowanie Open-Meteo) -> miasta_klubow.csv
+  - święta, długie weekendy, wakacje szkolne
   - pogodę na godzinę meczu z Open-Meteo (prognoza, a po meczu wartości rzeczywiste)
-  - frekwencję meczów ligowych z relacji na 90minut.pl (2–240 h po meczu)
+
+Historia poprzednich sezonów: polonia_historia.py (uruchamiany jednorazowo) -> polonia_historia_mecze.csv
+w tym samym układzie kolumn co polonia_mecze.csv.
 
 Tryby:
   python polonia_bilety.py                 -> jeden pomiar (dla Harmonogramu zadań)
@@ -42,8 +48,10 @@ from urllib.parse import urljoin
 # ================================================================ konfiguracja
 URL = "https://kspolonia.pl/"
 FEED_URL = "https://kspolonia.pl/feed/"
-# Strona Betclic I ligi 2026/2027 na 90minut.pl – W NOWYM SEZONIE PODMIEŃ ADRES na stronę nowego sezonu.
-LIGA_90MINUT_URL = "http://www.90minut.pl/liga/1/liga14676.html"
+# Strony sezonu 2026/2027 na 90minut.pl – W NOWYM SEZONIE PODMIEŃ OBA ADRESY na strony nowego sezonu.
+LIGA_90MINUT_URL = "http://www.90minut.pl/liga/1/liga14676.html"          # Betclic I liga
+EKSTRAKLASA_90MINUT_URL = "http://www.90minut.pl/liga/1/liga14675.html"   # Ekstraklasa (terminy Legii)
+LEGIA = "Legia Warszawa"
 WIKI_RENOMA_URL = "https://pl.wikipedia.org/wiki/Tabela_wszech_czas%C3%B3w_Ekstraklasy_w_pi%C5%82ce_no%C5%BCnej"
 STADION_LAT, STADION_LON = 52.2565, 21.0013  # Konwiktorska 6
 KONTEKST_CO_GODZIN = 3
@@ -59,19 +67,23 @@ DOMYSLNY_POSTY_CSV = DANE_DIR / "polonia_posty.csv"
 MECZE_CSV = DANE_DIR / "polonia_mecze.csv"
 TABELA_HIST_CSV = DANE_DIR / "polonia_tabela_historia.csv"
 RENOMA_CSV = DANE_DIR / "renoma_klubow.csv"
+MIASTA_CSV = DANE_DIR / "miasta_klubow.csv"
 STAN_JSON = DANE_DIR / "polonia_stan.json"
 DEBUG_HTML = DANE_DIR / "polonia_debug_ostatni.html"
 LOG = DANE_DIR / "polonia_bilety.log"
 
 KOLUMNY = ["czas_pobrania", "czas_utc", "mecz_data", "mecz_godzina", "przeciwnik",
            "sprzedane", "pojemnosc", "mecz_url"]
-KOLUMNY_POSTY = ["czas_publikacji", "czas_wykrycia", "o_biletach", "tytul", "kategorie", "link"]
+KOLUMNY_POSTY = ["czas_publikacji", "czas_wykrycia", "o_biletach", "o_atrakcjach", "tytul", "kategorie", "link"]
+KOLUMNY_MIASTA = ["klub", "miasto", "lat", "lon"]
 KOLUMNY_TABELA = ["stan_na", "poz", "druzyna", "mecze", "pkt", "z", "r", "p", "bramki"]
 KOLUMNY_RENOMA = ["miejsce", "klub", "sezony", "tytuly", "mecze", "punkty", "stan_na"]
 KOLUMNY_MECZE = [
-    "mecz_data", "mecz_godzina", "dzien_tygodnia", "przeciwnik", "rozgrywki",
-    "poz_polonii", "pkt_polonii", "poz_rywala", "pkt_rywala", "tabela_stan_na",
-    "rywal_miejsce_wszech_czasow", "rywal_sezony_ekstraklasa", "rywal_tytuly_mistrza",
+    "sezon", "kolejka", "mecz_data", "mecz_godzina", "dzien_tygodnia", "przeciwnik", "rozgrywki", "wynik",
+    "poz_polonii", "pkt_polonii", "poz_rywala", "pkt_rywala",
+    "forma_polonii_ost5", "forma_polonii_pkt_ost5", "forma_rywala_pkt_ost5",
+    "rywal_miejsce_wszech_czasow", "rywal_sezony_ekstraklasa", "rywal_tytuly_mistrza", "odleglosc_km",
+    "swieto", "dlugi_weekend", "wakacje", "legia_tego_dnia",
     "temp_c", "opad_mm", "szansa_opadu_proc", "wiatr_kmh", "pogoda", "pogoda_stan_na",
     "pierwszy_odczyt", "pierwszy_odczyt_czas", "ostatni_wzrost_czas", "godz_od_ostatniego_wzrostu_do_meczu",
     "ostatni_odczyt", "ostatni_odczyt_czas", "frekwencja", "frekwencja_zrodlo", "mecz_url",
@@ -94,9 +106,12 @@ RE_GODZINA = re.compile(r"\b(\d{1,2}:\d{2})\b")
 RE_LINK = re.compile(r"\[\[LINK:([^\]]+)\]\]")
 STOP_PRZECIWNIK = re.compile(r"\[\[LINK:|DZIE[ŃN] MECZOWY|Kup bilet|MECZ (?:DOMOWY|WYJAZDOWY)", re.IGNORECASE)
 RE_BILETY = re.compile(r"bilet|karnet|wej[śs]ci[óo]wk|sprzeda[żz]", re.IGNORECASE)
+RE_ATRAKCJE = re.compile(r"piknik|festiwal|urodzin|jubileusz|atrakcj|koncert|pokaz|dzie[ńn] (?:dziecka|kibica)|rodzinn|promocj",
+                         re.IGNORECASE)
+RE_SEZON = re.compile(r"(20\d\d)/(20\d\d)")
+RE_KOLEJKA = re.compile(r"Kolejka\s+(\d{1,2})\b")
 RE_WIERSZ_TABELI = re.compile(
     r"(?<![\d.])(\d{1,2})\.\s+([^\d|]{3,60}?)\s+(\d{1,2})\s+(\d{1,3})\s+(\d{1,2})\s+(\d{1,2})\s+(\d{1,2})\s+(\d{1,3})-(\d{1,3})")
-RE_WIDZOW = re.compile(r"widz[óo]w\s*:?\s*(\d{1,3}(?:[ .]\d{3})+|\d+)", re.IGNORECASE)
 
 
 # ================================================================ narzędzia
@@ -320,6 +335,7 @@ def dopisz_csv(sciezka: Path, kolumny: list[str], wiersze: list[dict]) -> None:
             zalegle = list(csv.DictReader(g, fieldnames=kolumny, delimiter=";"))
     try:
         sciezka.parent.mkdir(parents=True, exist_ok=True)
+        _migruj_naglowek(sciezka, kolumny)
         nowy = not sciezka.exists() or sciezka.stat().st_size == 0
         with sciezka.open("a", newline="", encoding="utf-8-sig" if nowy else "utf-8") as f:
             w = csv.DictWriter(f, fieldnames=kolumny, delimiter=";")
@@ -335,17 +351,31 @@ def dopisz_csv(sciezka: Path, kolumny: list[str], wiersze: list[dict]) -> None:
         log(f"UWAGA: {sciezka.name} zablokowany (otwarty w Excelu?) – wiersze odłożone do {oczek.name}")
 
 
-def zapisz_csv_calosc(sciezka: Path, kolumny: list[str], wiersze: list[dict]) -> None:
+def _migruj_naglowek(sciezka: Path, kolumny: list[str]) -> None:
+    """Gdy nowa wersja skryptu dodała kolumny, przepisuje istniejący plik do nowego układu."""
+    if not sciezka.exists() or sciezka.stat().st_size == 0:
+        return
+    with sciezka.open(encoding="utf-8-sig", newline="") as f:
+        naglowek = next(csv.reader(f, delimiter=";"), [])
+    if naglowek != kolumny:
+        if not zapisz_csv_calosc(sciezka, kolumny, czytaj_csv(sciezka)):
+            raise PermissionError(sciezka)
+        log(f"{sciezka.name}: zaktualizowano układ kolumn")
+
+
+def zapisz_csv_calosc(sciezka: Path, kolumny: list[str], wiersze: list[dict]) -> bool:
     tmp = sciezka.with_suffix(".tmp")
     with tmp.open("w", newline="", encoding="utf-8-sig") as f:
-        w = csv.DictWriter(f, fieldnames=kolumny, delimiter=";", extrasaction="ignore")
+        w = csv.DictWriter(f, fieldnames=kolumny, delimiter=";", extrasaction="ignore", restval="")
         w.writeheader()
         w.writerows(wiersze)
     try:
         os.replace(tmp, sciezka)
+        return True
     except PermissionError:
         tmp.unlink(missing_ok=True)
         log(f"UWAGA: {sciezka.name} zablokowany (otwarty w Excelu?) – zaktualizuję przy następnym uruchomieniu")
+        return False
 
 
 def czytaj_csv(sciezka: Path) -> list[dict]:
@@ -390,6 +420,7 @@ def sprawdz_posty(posty_csv: Path) -> None:
             czas_pub = ""
         nowe.append({"czas_publikacji": czas_pub, "czas_wykrycia": czas_txt(teraz),
                      "o_biletach": 1 if RE_BILETY.search(f"{tytul} {tresc}") else 0,
+                     "o_atrakcjach": 1 if RE_ATRAKCJE.search(f"{tytul} {tresc}") else 0,
                      "tytul": tytul, "kategorie": kategorie, "link": link})
     if nowe:
         nowe.sort(key=lambda r: r["czas_publikacji"])
@@ -466,59 +497,281 @@ def wczytaj_renome(teraz: dt.datetime) -> list[dict] | None:
 
 
 # ================================================================ kontekst: pogoda
-def pobierz_pogode() -> dict:
-    url = (f"https://api.open-meteo.com/v1/forecast?latitude={STADION_LAT}&longitude={STADION_LON}"
-           "&hourly=temperature_2m,precipitation,precipitation_probability,weather_code,wind_speed_10m"
-           "&timezone=Europe%2FWarsaw&past_days=7&forecast_days=16")
-    h = json.loads(pobierz(url))["hourly"]
+_GODZINOWE = "temperature_2m,precipitation,weather_code,wind_speed_10m"
+
+
+def _pogoda_z_json(j: dict) -> dict:
+    h = j["hourly"]
     wynik = {}
+    szansa = h.get("precipitation_probability")
     for i, t in enumerate(h["time"]):
+        if h["temperature_2m"][i] is None:
+            continue
         kod = h["weather_code"][i]
         wynik[t] = {"temp_c": h["temperature_2m"][i], "opad_mm": h["precipitation"][i],
-                    "szansa_opadu_proc": h["precipitation_probability"][i], "wiatr_kmh": h["wind_speed_10m"][i],
+                    "szansa_opadu_proc": szansa[i] if szansa and szansa[i] is not None else "",
+                    "wiatr_kmh": h["wind_speed_10m"][i],
                     "pogoda": POGODA_OPIS.get(kod, f"kod {kod}") if kod is not None else ""}
     return wynik
 
 
-# ================================================================ kontekst: frekwencja z 90minut.pl
-def kandydaci_90minut(html_ligi: str, przeciwnik: str) -> list[str]:
-    tekst = html_na_tekst(html_ligi)
-    nasza = normuj(NASZA_DRUZYNA)
-    tok_rywala = tokeny(przeciwnik)
-    oceny: dict[str, int] = {}
-    for m in RE_LINK.finditer(tekst):
-        href = m.group(1)
-        if "id_mecz=" not in href:
-            continue
-        przed = normuj(RE_LINK.sub(" ", tekst[max(0, m.start() - 100): m.start()]))
-        po = normuj(RE_LINK.sub(" ", tekst[m.end(): m.end() + 150]))
-        if nasza in przed:
-            d_nasza, start_po = len(przed) - przed.rfind(nasza), 0
-        elif nasza in po:
-            d_nasza = po.find(nasza)
-            start_po = d_nasza + len(nasza)
-        else:
-            continue
-        pozycje = [po.find(t, start_po) for t in tok_rywala]
-        trafione = [x for x in pozycje if x >= 0]
-        if not tok_rywala or len(trafione) * 2 < len(tok_rywala):
-            continue
-        ocena = d_nasza + min(trafione)
-        oceny[href] = min(ocena, oceny.get(href, 10 ** 6))
-    return [h for h, _ in sorted(oceny.items(), key=lambda x: x[1])][:3]
+def pobierz_pogode() -> dict:
+    """Prognoza + ostatnie 7 dni (dla bieżących meczów)."""
+    url = (f"https://api.open-meteo.com/v1/forecast?latitude={STADION_LAT}&longitude={STADION_LON}"
+           f"&hourly={_GODZINOWE},precipitation_probability&timezone=Europe%2FWarsaw&past_days=7&forecast_days=16")
+    return _pogoda_z_json(json.loads(pobierz(url)))
 
 
-def frekwencja_90minut(html_ligi: str, przeciwnik: str, data_iso: str) -> tuple[int, str] | None:
-    rok, mies, dzien = map(int, data_iso.split("-"))
-    daty = [f"{dzien} {MIESIACE[mies - 1]} {rok}", f"{dzien:02d}.{mies:02d}.{rok}", f"{dzien}.{mies:02d}.{rok}"]
-    for href in kandydaci_90minut(html_ligi, przeciwnik):
-        url = urljoin(LIGA_90MINUT_URL, href)
-        tekst = html_na_tekst(pobierz(url), linki=False)
-        if not any(d in tekst for d in daty):
+def pobierz_pogode_okres(od: str, do: str) -> dict:
+    """Pogoda historyczna (archiwum Open-Meteo) dla dat RRRR-MM-DD; najświeższe dni uzupełnia z prognozy."""
+    url = (f"https://archive-api.open-meteo.com/v1/archive?latitude={STADION_LAT}&longitude={STADION_LON}"
+           f"&start_date={od}&end_date={do}&hourly={_GODZINOWE}&timezone=Europe%2FWarsaw")
+    wynik = _pogoda_z_json(json.loads(pobierz(url)))
+    if (dt.date.today() - dt.date.fromisoformat(do)).days < 10:
+        url2 = (f"https://api.open-meteo.com/v1/forecast?latitude={STADION_LAT}&longitude={STADION_LON}"
+                f"&hourly={_GODZINOWE}&timezone=Europe%2FWarsaw&past_days=92&forecast_days=1")
+        for k, v in _pogoda_z_json(json.loads(pobierz(url2))).items():
+            wynik.setdefault(k, v)
+    return wynik
+
+
+def pogoda_na_godzine(pogoda: dict, start: dt.datetime) -> dict | None:
+    godzina = (start + dt.timedelta(minutes=30)).replace(minute=0)  # zaokrąglenie do pełnej godziny
+    return pogoda.get(godzina.strftime("%Y-%m-%dT%H:%M"))
+
+
+# ================================================================ kontekst: sezon z 90minut.pl (terminarz, wyniki, widzowie)
+def parsuj_sezon(html: str) -> dict:
+    """Z jednej strony sezonu na 90minut.pl: tabela, lista drużyn i wszystkie mecze
+    (kolejka, gospodarz, gość, wynik, data, godzina, liczba widzów)."""
+    tekst = html_na_tekst(html, linki=False)
+    tabela = parsuj_tabele(html)
+    for w in tabela:
+        w["druzyna"] = w["druzyna"].strip(" *-–")
+    druzyny = [w["druzyna"] for w in tabela]
+    ms = RE_SEZON.search(tekst)
+    rok0 = int(ms.group(1)) if ms else teraz_lokalnie().year
+    alt = "|".join(re.escape(d) for d in sorted(druzyny, key=len, reverse=True))
+    re_mecz = re.compile(
+        rf"(?<![\w-])({alt})\s+(?:(\d{{1,2}})\s*-\s*(\d{{1,2}})|-\s*(?::\s*-)?)\s+({alt})\s+(\d{{1,2}})\s+"
+        rf"({'|'.join(MIESIACE)})(?:\s+(20\d\d))?\s*,?\s*(\d{{1,2}}:\d{{2}})?(?:\s*\(\s*(\d[\d\s]*?)\s*\))?")
+    naglowki = [(k.start(), int(k.group(1))) for k in RE_KOLEJKA.finditer(tekst)]
+    mecze: dict[tuple, dict] = {}
+    for m in re_mecz.finditer(tekst):
+        gosp, gosc = m.group(1), m.group(4)
+        if gosp == gosc:
             continue
-        if (m := RE_WIDZOW.search(tekst)):
-            return int(re.sub(r"\D", "", m.group(1))), url
-    return None
+        kolejka = None
+        for poz, k in naglowki:
+            if poz < m.start():
+                kolejka = k
+            else:
+                break
+        mies = MIESIACE.index(m.group(6)) + 1
+        rok = int(m.group(7)) if m.group(7) else (rok0 if mies >= 7 else rok0 + 1)
+        godz = m.group(8).zfill(5) if m.group(8) else ""
+        try:
+            start = dt.datetime.strptime(f"{rok}-{mies:02d}-{int(m.group(5)):02d} {godz or '00:00'}", "%Y-%m-%d %H:%M")
+        except ValueError:
+            continue
+        mecz = {"kolejka": kolejka, "gosp": gosp, "gosc": gosc,
+                "bg": int(m.group(2)) if m.group(2) else None, "bgo": int(m.group(3)) if m.group(3) else None,
+                "data": start.strftime("%Y-%m-%d"), "godz": godz, "start": start,
+                "widzow": int(re.sub(r"\D", "", m.group(9))) if m.group(9) else None}
+        stary = mecze.get((gosp, gosc))
+        if stary is None or (stary["kolejka"] is None and kolejka is not None):
+            mecze[(gosp, gosc)] = mecz
+    return {"sezon": f"{rok0}/{rok0 + 1}", "tabela": tabela, "druzyny": druzyny,
+            "mecze": sorted(mecze.values(), key=lambda x: x["start"])}
+
+
+def tabela_z_wynikow(mecze: list[dict], druzyny: list[str], przed: dt.datetime | None,
+                     kolejka_przed: int | None = None) -> list[dict]:
+    """Tabela odtworzona z wyników: tylko mecze rozegrane przed `przed` i z kolejek < `kolejka_przed`.
+    Kolejność: punkty, bilans, bramki zdobyte (bez meczów bezpośrednich – przybliżenie)."""
+    s = {d: {"druzyna": d, "mecze": 0, "pkt": 0, "bz": 0, "bs": 0} for d in druzyny}
+    for m in mecze:
+        if m["bg"] is None or (przed and m["start"] >= przed):
+            continue
+        if kolejka_przed and m["kolejka"] and m["kolejka"] >= kolejka_przed:
+            continue
+        for d, bz, bs in ((m["gosp"], m["bg"], m["bgo"]), (m["gosc"], m["bgo"], m["bg"])):
+            if d in s:
+                s[d]["mecze"] += 1
+                s[d]["bz"] += bz
+                s[d]["bs"] += bs
+                s[d]["pkt"] += 3 if bz > bs else 1 if bz == bs else 0
+    wiersze = sorted(s.values(), key=lambda w: (-w["pkt"], -(w["bz"] - w["bs"]), -w["bz"], w["druzyna"]))
+    for i, w in enumerate(wiersze, 1):
+        w["poz"] = i
+    return wiersze
+
+
+def forma(mecze: list[dict], druzyna: str, przed: dt.datetime, ile: int = 5) -> tuple[str, int]:
+    """Ostatnie wyniki drużyny przed datą: np. ('WRWPW', 10). W = wygrana, R = remis, P = porażka."""
+    rozegrane = [m for m in mecze if m["bg"] is not None and m["start"] < przed and druzyna in (m["gosp"], m["gosc"])]
+    litery, pkt = "", 0
+    for m in rozegrane[-ile:]:
+        bz, bs = (m["bg"], m["bgo"]) if m["gosp"] == druzyna else (m["bgo"], m["bg"])
+        litery += "W" if bz > bs else "R" if bz == bs else "P"
+        pkt += 3 if bz > bs else 1 if bz == bs else 0
+    return litery, pkt
+
+
+def kontekst_ligowy(sezon: dict, rywal: str, data_iso: str, start: dt.datetime | None) -> dict:
+    """Kolumny ligowe dla meczu domowego Polonii (start bez strefy czasowej)."""
+    druzyny = sezon["druzyny"]
+    nasza, ich = dopasuj(NASZA_DRUZYNA, druzyny), dopasuj(rywal, druzyny)
+    w: dict = {"sezon": sezon["sezon"]}
+    row = next((x for x in sezon["mecze"] if x["gosp"] == nasza and x["gosc"] == ich), None) if nasza and ich else None
+    if row and data_iso and abs((dt.date.fromisoformat(row["data"]) - dt.date.fromisoformat(data_iso)).days) > 7:
+        row = None  # ten sam rywal, ale inny termin – np. mecz pucharowy
+    w["rozgrywki"] = "liga" if row else "puchar/inne"
+    if row:
+        w["kolejka"] = row["kolejka"] or ""
+        if row["bg"] is not None:
+            w["wynik"] = f"{row['bg']}-{row['bgo']}"
+        if row["widzow"]:
+            w["frekwencja"], w["frekwencja_zrodlo"] = row["widzow"], "90minut.pl"
+        start = start or row["start"]
+    if not start:
+        return w
+    tab = tabela_z_wynikow(sezon["mecze"], druzyny, start, row["kolejka"] if row else None)
+    if any(t["mecze"] for t in tab):
+        for t in tab:
+            if t["druzyna"] == nasza:
+                w["poz_polonii"], w["pkt_polonii"] = t["poz"], t["pkt"]
+            if t["druzyna"] == ich:
+                w["poz_rywala"], w["pkt_rywala"] = t["poz"], t["pkt"]
+    if nasza:
+        w["forma_polonii_ost5"], w["forma_polonii_pkt_ost5"] = forma(sezon["mecze"], nasza, start)
+    if ich:
+        w["forma_rywala_pkt_ost5"] = forma(sezon["mecze"], ich, start)[1]
+    return w
+
+
+def terminy_legii(sezon_ekstraklasy: dict) -> dict[str, str]:
+    """{data: 'dom 17:30' / 'wyjazd 20:15'} dla meczów Legii w sezonie."""
+    legia = dopasuj(LEGIA, sezon_ekstraklasy["druzyny"])
+    wynik = {}
+    for m in sezon_ekstraklasy["mecze"]:
+        if legia in (m["gosp"], m["gosc"]):
+            wynik[m["data"]] = f"{'dom' if m['gosp'] == legia else 'wyjazd'} {m['godz']}".strip()
+    return wynik
+
+
+# ================================================================ kontekst: kalendarz (święta, długie weekendy, wakacje)
+def _wielkanoc(y: int) -> dt.date:
+    a, b, c = y % 19, y // 100, y % 100
+    d, e = b // 4, b % 4
+    f = (b + 8) // 25
+    g = (b - f + 1) // 3
+    h = (19 * a + b - d - g + 15) % 30
+    i, k = c // 4, c % 4
+    l = (32 + 2 * e + 2 * i - h - k) % 7
+    m = (a + 11 * h + 22 * l) // 451
+    mies = (h + l - 7 * m + 114) // 31
+    return dt.date(y, mies, (h + l - 7 * m + 114) % 31 + 1)
+
+
+def swieta_pl(y: int) -> dict[dt.date, str]:
+    w = _wielkanoc(y)
+    s = {dt.date(y, 1, 1): "Nowy Rok", dt.date(y, 1, 6): "Trzech Króli", w: "Wielkanoc",
+         w + dt.timedelta(days=1): "Poniedziałek Wielkanocny", dt.date(y, 5, 1): "Święto Pracy",
+         dt.date(y, 5, 3): "Święto Konstytucji 3 Maja", w + dt.timedelta(days=49): "Zielone Świątki",
+         w + dt.timedelta(days=60): "Boże Ciało", dt.date(y, 8, 15): "Wniebowzięcie NMP",
+         dt.date(y, 11, 1): "Wszystkich Świętych", dt.date(y, 11, 11): "Święto Niepodległości",
+         dt.date(y, 12, 25): "Boże Narodzenie", dt.date(y, 12, 26): "Drugi dzień Bożego Narodzenia"}
+    if y >= 2025:
+        s[dt.date(y, 12, 24)] = "Wigilia"
+    return s
+
+
+def info_kalendarz(d: dt.date) -> dict:
+    sw = {**swieta_pl(d.year - 1), **swieta_pl(d.year), **swieta_pl(d.year + 1)}
+    wolny = lambda x: x.weekday() >= 5 or x in sw  # noqa: E731
+
+    def dlugosc_wolnego(x: dt.date) -> int:
+        if not wolny(x):
+            return 0
+        a = b = x
+        while wolny(a - dt.timedelta(days=1)):
+            a -= dt.timedelta(days=1)
+        while wolny(b + dt.timedelta(days=1)):
+            b += dt.timedelta(days=1)
+        return (b - a).days + 1
+
+    ost_piatek_czerwca = dt.date(d.year, 6, 30) - dt.timedelta(days=(dt.date(d.year, 6, 30).weekday() - 4) % 7)
+    return {"swieto": sw.get(d, ""),
+            "dlugi_weekend": 1 if max(dlugosc_wolnego(d), dlugosc_wolnego(d + dt.timedelta(days=1))) >= 3 else 0,
+            "wakacje": 1 if ost_piatek_czerwca <= d <= dt.date(d.year, 8, 31) else 0}
+
+
+# ================================================================ kontekst: odległość rywala od Warszawy
+NADPISANIA_MIAST = {"resovia": "Rzeszów", "cracovia": "Kraków", "termalica": "Nieciecza", "lks lodz": "Łódź"}
+
+
+def wczytaj_miasta() -> dict[str, dict]:
+    return {r["klub"]: r for r in czytaj_csv(MIASTA_CSV)}
+
+
+def zapisz_miasta(miasta: dict[str, dict]) -> None:
+    zapisz_csv_calosc(MIASTA_CSV, KOLUMNY_MIASTA, list(miasta.values()))
+
+
+def _geokoduj(nazwa: str) -> tuple[float, float] | None:
+    from urllib.parse import quote
+    url = (f"https://geocoding-api.open-meteo.com/v1/search?name={quote(nazwa)}"
+           "&count=10&language=pl&format=json&countryCode=PL")
+    wyniki = [r for r in json.loads(pobierz(url)).get("results", []) if normuj(r.get("name", "")) == normuj(nazwa)]
+    if not wyniki:
+        return None
+    r = max(wyniki, key=lambda r: r.get("population") or 0)
+    return r["latitude"], r["longitude"]
+
+
+def odleglosc_km(klub: str, miasta: dict[str, dict]) -> int | str:
+    if klub not in miasta:
+        n = normuj(klub)
+        kandydaci = [v for k, v in NADPISANIA_MIAST.items() if k in n]
+        slowa = klub.split()
+        kandydaci += [" ".join(slowa[-2:]), slowa[-1]] if len(slowa) >= 2 else [klub]
+        miasta[klub] = {"klub": klub, "miasto": "", "lat": "", "lon": ""}
+        for kand in kandydaci:
+            try:
+                wsp = _geokoduj(kand)
+            except Exception as e:
+                log(f"BŁĄD geokodowania {kand}: {e}")
+                del miasta[klub]  # spróbuj ponownie następnym razem
+                return ""
+            if wsp:
+                miasta[klub] = {"klub": klub, "miasto": kand, "lat": wsp[0], "lon": wsp[1]}
+                break
+    r = miasta[klub]
+    if r.get("lat") in ("", None):
+        return ""
+    import math
+    lat1, lon1, lat2, lon2 = map(math.radians, (STADION_LAT, STADION_LON, float(r["lat"]), float(r["lon"])))
+    a = math.sin((lat2 - lat1) / 2) ** 2 + math.cos(lat1) * math.cos(lat2) * math.sin((lon2 - lon1) / 2) ** 2
+    return round(6371 * 2 * math.asin(math.sqrt(a)))
+
+
+# ================================================================ kontekst: wspólne uzupełnianie meczu
+def uzupelnij_staly_kontekst(m: dict, start: dt.datetime | None, renoma, miasta, legia) -> None:
+    """Renoma, odległość, kalendarz i mecz Legii – to, co nie zależy od chwili pomiaru."""
+    rywal = m.get("przeciwnik", "")
+    if renoma and m.get("rywal_sezony_ekstraklasa", "") == "":
+        klub = dopasuj(rywal, [r["klub"] for r in renoma])
+        r = next((x for x in renoma if x["klub"] == klub), None)
+        m["rywal_miejsce_wszech_czasow"] = r["miejsce"] if r else ""
+        m["rywal_sezony_ekstraklasa"] = r["sezony"] if r else 0
+        m["rywal_tytuly_mistrza"] = r["tytuly"] if r else 0
+    if miasta is not None and rywal and m.get("odleglosc_km", "") == "":
+        m["odleglosc_km"] = odleglosc_km(rywal, miasta)
+    if start:
+        m.update(info_kalendarz(start.date()))
+        if legia is not None:
+            m["legia_tego_dnia"] = legia.get(start.strftime("%Y-%m-%d"), "")
 
 
 # ================================================================ kontekst: stan i eksport
@@ -567,15 +820,21 @@ def aktualizuj_kontekst(csv_path: Path, dane: dict | None, wymus: bool = False) 
 
 def _dociagnij_kontekst(stan: dict, mecze: dict, teraz: dt.datetime) -> None:
     tz = teraz.tzinfo
-    html_ligi, tabela = None, None
+    sezon = None
     try:
-        html_ligi = pobierz(LIGA_90MINUT_URL)
-        tabela = parsuj_tabele(html_ligi)
-        zapisz_historie_tabeli(stan, tabela, teraz)
+        sezon = parsuj_sezon(pobierz(LIGA_90MINUT_URL))
+        zapisz_historie_tabeli(stan, sezon["tabela"], teraz)
     except Exception as e:
-        log(f"BŁĄD tabeli ligi: {e}")
+        log(f"BŁĄD tabeli/terminarza ligi: {e}")
+
+    legia = None
+    try:
+        legia = terminy_legii(parsuj_sezon(pobierz(EKSTRAKLASA_90MINUT_URL)))
+    except Exception as e:
+        log(f"BŁĄD terminarza Ekstraklasy (Legia): {e}")
 
     renoma = wczytaj_renome(teraz)
+    miasta = wczytaj_miasta()
 
     pogoda = None
     if any((s := start_meczu(m, tz)) and teraz < s + dt.timedelta(hours=3) for m in mecze.values()):
@@ -586,44 +845,17 @@ def _dociagnij_kontekst(stan: dict, mecze: dict, teraz: dt.datetime) -> None:
 
     for m in mecze.values():
         start = start_meczu(m, tz)
-        rywal = m.get("przeciwnik", "")
-
-        if tabela:
-            nazwy = [w["druzyna"] for w in tabela]
-            if not m.get("rozgrywki"):
-                m["rozgrywki"] = "liga" if dopasuj(rywal, nazwy) else "puchar/inne"
-            if start and teraz < start:  # zamrażamy tabelę w chwili rozpoczęcia meczu
-                nasza = next((w for w in tabela if w["druzyna"] == dopasuj(NASZA_DRUZYNA, nazwy)), None)
-                ich = next((w for w in tabela if w["druzyna"] == dopasuj(rywal, nazwy)), None)
-                m["poz_polonii"] = nasza["poz"] if nasza else ""
-                m["pkt_polonii"] = nasza["pkt"] if nasza else ""
-                m["poz_rywala"] = ich["poz"] if ich else ""
-                m["pkt_rywala"] = ich["pkt"] if ich else ""
-                m["tabela_stan_na"] = czas_txt(teraz)
-
-        if renoma and "rywal_sezony_ekstraklasa" not in m:
-            klub = dopasuj(rywal, [r["klub"] for r in renoma])
-            r = next((x for x in renoma if x["klub"] == klub), None)
-            m["rywal_miejsce_wszech_czasow"] = r["miejsce"] if r else ""
-            m["rywal_sezony_ekstraklasa"] = r["sezony"] if r else 0
-            m["rywal_tytuly_mistrza"] = r["tytuly"] if r else 0
-
+        naiwny = start.replace(tzinfo=None) if start else None
+        if sezon:
+            m.update(kontekst_ligowy(sezon, m.get("przeciwnik", ""), m.get("mecz_data", ""), naiwny))
+        uzupelnij_staly_kontekst(m, naiwny, renoma, miasta, legia)
         if pogoda and start and teraz < start + dt.timedelta(hours=3):
-            godzina = (start + dt.timedelta(minutes=30)).replace(minute=0)  # zaokrąglenie do pełnej godziny
-            p = pogoda.get(godzina.strftime("%Y-%m-%dT%H:%M"))
+            p = pogoda_na_godzine(pogoda, start)
             if p:
                 m.update(p)
                 m["pogoda_stan_na"] = czas_txt(teraz)
 
-        if (html_ligi and start and m.get("rozgrywki") == "liga" and not m.get("frekwencja")
-                and start + dt.timedelta(hours=2) <= teraz <= start + dt.timedelta(days=10)):
-            try:
-                wynik = frekwencja_90minut(html_ligi, rywal, m["mecz_data"])
-                if wynik:
-                    m["frekwencja"], m["frekwencja_zrodlo"] = wynik
-                    log(f"Frekwencja {rywal}: {wynik[0]}")
-            except Exception as e:
-                log(f"BŁĄD frekwencji ({rywal}): {e}")
+    zapisz_miasta(miasta)
 
 
 def eksportuj_mecze(mecze: dict, csv_path: Path, tz) -> None:
