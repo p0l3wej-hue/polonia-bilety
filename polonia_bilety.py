@@ -125,9 +125,11 @@ STOP_PRZECIWNIK = re.compile(r"\[\[LINK:|DZIE[ŃN] MECZOWY|Kup bilet|MECZ (?:DOM
 RE_BILETY = re.compile(r"bilet|karnet|wej[śs]ci[óo]wk|sprzeda[żz]", re.IGNORECASE)
 RE_ATRAKCJE = re.compile(
     r"piknik|festiwal|urodzin|jubileusz|atrakcj|koncert|pokaz\w* (?:sztuczn|ogni|laser|dron)|"
-    r"dzie[ńn] (?:dziecka|kibica|rodziny)|otwart\w* stadion|kumple z trybun|promocj\w* (?:bilet|cenow)|"
+    r"dzie[ńn] (?:dziecka|kibica|rodziny)|otwart\w* stadion|promocj\w* (?:bilet|cenow)|pożegnani\w* lata|majówk|\d+[- ]?leci|obchod|"
     r"bilet\w* za (?:złotówkę|1 zł|darmo)|wst[ęe]p (?:wolny|bezpłatny|darmowy)|darmow\w* (?:wej|bilet)",
     re.IGNORECASE)
+RE_RELACJA = re.compile(  # relacje po fakcie (galeria, kulisy, fragmenty koncertu) – to nie zapowiedź atrakcji
+    r"fragment|kulis|galeri|skrót|obiektyw|relacj|zdjęć|zaśpiewał|wystąpił|świętowaliśmy|podsumow", re.IGNORECASE)
 RE_KIBICE_GOSCI = re.compile(r"kibic\w* gości|sektor\w* gości|kibic\w* przyjezdn|kibic\w* gosci|sektor\w* gosci", re.IGNORECASE)
 RE_SEZON = re.compile(r"(20\d\d)/(20\d\d)")
 RE_KOLEJKA = re.compile(r"Kolejka\s+(\d{1,2})\b")
@@ -644,18 +646,38 @@ def aktualizuj_archiwum(max_stron: int = 5, przerwa_s: float = 1.0) -> list[dict
     return archiwum + nowe
 
 
-def atrakcje_meczu(archiwum: list[dict], rywal: str, start: dt.datetime, dni: int = 10) -> tuple[int, str]:
-    """Artykuły o atrakcjach/promocjach opublikowane w ciągu `dni` dni przed rozpoczęciem meczu,
-    które dotyczą tego meczu (nazwa rywala albo słowo „mecz” w tytule/treści)."""
+def _rdzen(t: str) -> str:
+    """Początek słowa odporny na odmianę: miedz -> Miedzią, wisla -> Wisłę, ruch -> Ruchem (krótkie słowa – całe)."""
+    return t if len(t) <= 4 else t[:min(len(t) - 1, 5)]
+
+
+def _wspomina(slowa: list[str], nazwa: str, pomin: set[str]) -> bool:
+    rdzenie = {_rdzen(t) for t in tokeny(nazwa) - pomin}
+    return any(w.startswith(r) for r in rdzenie for w in slowa)
+
+
+def atrakcje_meczu(archiwum: list[dict], rywal: str, start: dt.datetime, dni: int = 17,
+                   inni: tuple | list = ()) -> tuple[int, str]:
+    """Zapowiedzi atrakcji/promocji (piknik, festiwal, urodziny, Pożegnanie Lata…) opublikowane w ciągu `dni` dni
+    przed meczem. Liczy się tylko tytuł artykułu; artykuł, którego tytuł wymienia innego rywala, a nie tego meczu,
+    jest pomijany (zapowiedź dotyczy wtedy innego spotkania). Program Kumple z Trybuny nie jest atrakcją (jest co mecz)."""
     od, do = czas_txt(start - dt.timedelta(days=dni)), czas_txt(start)
-    tok = tokeny(rywal)
+    nasze = tokeny(NASZA_DRUZYNA) | {"warszawa", "warszawy", "polonii"}
+    rywale = set(inni) | {k.get("klub", "") for k in czytaj_csv(RENOMA_CSV)}
+    rywale = {r for r in rywale if r and podobienstwo(r, rywal) < 0.5}
     tytuly = []
     for a in archiwum:
-        if not (od <= a.get("czas_publikacji", "") < do) or str(a.get("o_atrakcjach")) != "1":
+        if not (od <= a.get("czas_publikacji", "") < do):
             continue
-        tekst = normuj(f"{a.get('tytul', '')} {a.get('tekst', '')}")
-        if (tok and any(t in tekst for t in tok)) or "mecz" in tekst:
-            tytuly.append(a.get("tytul", ""))
+        tytul = a.get("tytul", "")
+        if not RE_ATRAKCJE.search(tytul) or RE_RELACJA.search(tytul):
+            continue
+        slowa = [w for w in normuj(tytul).split() if not w.startswith(("warsz", "polon"))]
+        ten = _wspomina(slowa, rywal, nasze)
+        inny = any(_wspomina(slowa, r, nasze | tokeny(rywal)) for r in rywale)
+        if inny and not ten:
+            continue
+        tytuly.append(tytul)
     return (1 if tytuly else 0), " | ".join(tytuly)[:300]
 
 
@@ -717,7 +739,7 @@ def generuj_historie(teraz: dt.datetime | None = None, przerwa_s: float = 3, str
                       "dzien_tygodnia": DNI[mecz["start"].weekday()]})
             w.update(kontekst_ligowy(sezon, mecz["gosc"], mecz["data"], mecz["start"] if zagrany else teraz_n))
             uzupelnij_staly_kontekst(w, mecz["start"], renoma, miasta, legia)
-            w["atrakcja"], w["atrakcja_artykuly"] = atrakcje_meczu(archiwum, mecz["gosc"], start)
+            w["atrakcja"], w["atrakcja_artykuly"] = atrakcje_meczu(archiwum, mecz["gosc"], start, inni=sezon["druzyny"])
             p = pogoda_na_godzine(pogoda if zagrany else prognoza, start)
             if p:
                 w.update(p)
@@ -1080,7 +1102,8 @@ def _dociagnij_kontekst(stan: dict, mecze: dict, teraz: dt.datetime) -> None:
             m.update(kontekst_ligowy(sezon, m.get("przeciwnik", ""), m.get("mecz_data", ""), naiwny))
         uzupelnij_staly_kontekst(m, naiwny, renoma, miasta, legia)
         if naiwny:
-            m["atrakcja"], m["atrakcja_artykuly"] = atrakcje_meczu(archiwum, m.get("przeciwnik", ""), naiwny)
+            m["atrakcja"], m["atrakcja_artykuly"] = atrakcje_meczu(archiwum, m.get("przeciwnik", ""), naiwny,
+                                                                  inni=sezon["druzyny"] if sezon else ())
         if pogoda and start and teraz < start + dt.timedelta(hours=3):
             p = pogoda_na_godzine(pogoda, start)
             if p:
