@@ -1,59 +1,61 @@
-﻿sezon;kolejka;mecz_data;mecz_godzina;dzien_tygodnia;przeciwnik;rozgrywki;wynik;poz_polonii;pkt_polonii;poz_rywala;pkt_rywala;forma_polonii_ost5;forma_polonii_pkt_ost5;forma_rywala_pkt_ost5;rywal_miejsce_wszech_czasow;rywal_sezony_ekstraklasa;rywal_tytuly_mistrza;odleglosc_km;swieto;dlugi_weekend;wakacje;legia_tego_dnia;temp_c;opad_mm;szansa_opadu_proc;wiatr_kmh;pogoda;pogoda_stan_na;pierwszy_odczyt;pierwszy_odczyt_czas;ostatni_wzrost_czas;godz_od_ostatniego_wzrostu_do_meczu;ostatni_odczyt;ostatni_odczyt_czas;frekwencja;frekwencja_zrodlo;mecz_url
-2023/2024;1;2023-07-22;20:00;sobota;GKS Tychy;liga;2-3;;;;;;0;0;57;3;0;275;;0;1;;17,4;0;;6,1;częściowe zachmurzenie;;;;;;;;2591;90minut.pl;
-2023/2024;2;2023-07-30;12:40;niedziela;Wisła Kraków;liga;2-3;13;0;10;1;P;0;1;2;83;14;255;;0;1;;23,8;0;;11,2;pochmurno;;;;;;;;4151;90minut.pl;
-2023/2024;4;2023-08-14;18:00;poniedziałek;Miedź Legnica;liga;3-4;13;3;2;7;PPW;3;7;63;2;0;353;;0;1;;28,4;0;;11,6;częściowe zachmurzenie;;;;;;;;2157;90minut.pl;
-2023/2024;6;2023-08-26;17:30;sobota;Motor Lublin;liga;0-1;11;6;5;10;PPWPW;6;10;33;12;0;155;;0;1;;25,7;0;;7,4;pochmurno;;;;;;;;2735;90minut.pl;
-2023/2024;8;2023-09-16;15:00;sobota;Znicz Pruszków;liga;0-1;15;6;12;7;WPWPP;6;3;;0;0;16;;0;0;wyjazd 20:00;22;0;;20,2;bezchmurnie;;;;;;;;1721;90minut.pl;
-2023/2024;10;2023-09-29;18:00;piątek;Podbeskidzie Bielsko-Biała;liga;2-0;16;7;13;9;WPPPR;4;6;42;6;0;303;;0;0;;20,3;0;;11,2;pochmurno;;;;;;;;1573;90minut.pl;
-2023/2024;12;2023-10-31;18:00;wtorek;Lechia Gdańsk;liga;0-1;12;13;8;16;PRWWW;10;9;13;33;0;281;;0;0;;13,9;0,1;;15,1;mżawka;;;;;;;;1886;90minut.pl;
-2023/2024;14;2023-11-04;20:00;sobota;Bruk-Bet Termalica Nieciecza;liga;1-1;11;16;9;19;RWWWP;10;8;45;5;0;234;;0;0;;6,7;0;;13,5;przeważnie bezchmurnie;;;;;;;;1453;90minut.pl;
-2023/2024;17;2023-12-01;18:00;piątek;Stal Rzeszów;liga;2-2;13;18;10;21;WPRRP;5;8;38;11;0;256;;0;0;;-4,4;0;;9;pochmurno;;;;;;;;1452;90minut.pl;
-2023/2024;20;2024-02-17;17:30;sobota;Arka Gdynia;liga;0-3;15;19;1;34;RPRPP;2;8;25;17;0;300;;0;0;;7;0;;19,4;pochmurno;;;;;;;;2200;90minut.pl;
-2023/2024;22;2024-03-03;15:00;niedziela;Chrobry Głogów;liga;1-1;16;19;15;22;RPPPP;1;4;;0;0;343;;0;0;;11,9;0;;16,7;częściowe zachmurzenie;;;;;;;;2005;90minut.pl;
-2023/2024;24;2024-03-15;18:00;piątek;Wisła Płock;liga;2-2;16;21;6;37;PPPRR;2;8;21;18;0;94;;0;0;;7,3;0;;15,3;pochmurno;;;;;;;;2142;90minut.pl;
-2023/2024;26;2024-04-08;18:00;poniedziałek;Resovia;liga;1-0;16;23;15;25;PRRRR;4;6;;0;0;256;;0;0;;21,1;0;;11,9;bezchmurnie;;;;;;;;2345;90minut.pl;
-2023/2024;28;2024-04-19;18:00;piątek;Zagłębie Sosnowiec;liga;3-3;15;29;18;14;RRRWW;9;2;16;36;0;256;;0;0;;6,5;0,7;;10,2;mżawka;;;;;;;;1988;90minut.pl;
-2023/2024;30;2024-04-28;15:00;niedziela;GKS Katowice;liga;1-2;15;30;4;47;RWWRP;8;8;12;33;0;261;;0;0;wyjazd 15:00;21,9;0;;16,3;pochmurno;;;;;;;;2352;90minut.pl;
-2023/2024;32;2024-05-12;18:00;niedziela;Górnik Łęczna;liga;0-2;15;31;7;49;WRPPR;5;7;37;8;0;167;;0;0;wyjazd 17:30;16,6;0;;7,4;bezchmurnie;;;;;;;;2537;90minut.pl;
-2023/2024;33;2024-05-19;15:00;niedziela;Odra Opole;liga;1-1;15;31;9;49;RPPRP;2;9;28;22;0;276;Zielone Świątki;0;0;wyjazd 15:00;23,8;0;;8;pochmurno;;;;;;;;3287;90minut.pl;
-2024/2025;1;2024-07-19;18:00;piątek;Znicz Pruszków;liga;0-1;;;;;;0;0;;0;0;16;;0;1;;25,3;0;;8,9;bezchmurnie;;;;;;;;2346;90minut.pl;
-2024/2025;3;2024-08-03;19:35;sobota;Arka Gdynia;liga;0-3;14;1;8;3;PR;1;3;25;17;0;300;;0;1;;21,1;0;;12,6;bezchmurnie;;;;;;;;1947;90minut.pl;
-2024/2025;5;2024-08-17;14:30;sobota;Miedź Legnica;liga;0-1;17;1;7;7;PRPP;1;7;63;2;0;353;;0;1;;31,7;0;;6,8;bezchmurnie;;;;;;;;1345;90minut.pl;
-2024/2025;7;2024-08-23;20:30;piątek;Warta Poznań;liga;2-0;18;1;15;4;RPPPP;1;4;23;22;2;277;;0;1;;19,5;0;;14,4;przeważnie bezchmurnie;;;;;;;;1480;90minut.pl;
-2024/2025;9;2024-09-14;17:00;sobota;Odra Opole;liga;3-0;13;7;12;8;PPPWW;6;5;28;22;0;276;;0;0;;18,5;2,1;;20,1;deszcz;;;;;;;;1988;90minut.pl;
-2024/2025;11;2024-09-29;14:30;niedziela;Bruk-Bet Termalica Nieciecza;liga;0-1;8;13;1;26;PWWWW;12;13;45;5;0;234;;0;0;;14,2;0;;17,7;przeważnie bezchmurnie;;;;;;;;2981;90minut.pl;
-2024/2025;13;2024-10-20;12:00;niedziela;GKS Tychy;liga;2-1;11;13;13;10;WWWPP;9;2;57;3;0;275;;0;0;;11,6;0;;10,2;pochmurno;;;;;;;;1827;90minut.pl;
-2024/2025;15;2024-11-04;17:00;poniedziałek;Stal Rzeszów;liga;1-0;11;17;7;22;WPPWR;7;5;38;11;0;256;;0;0;;4,5;0;;8,5;przeważnie bezchmurnie;;;;;;;;1251;90minut.pl;
-2024/2025;17;2024-11-24;14:30;niedziela;Ruch Chorzów;liga;1-0;11;21;5;28;PWRWR;8;15;5;78;13;259;;0;0;;2,3;0;;11;pochmurno;;;;;;;;4049;90minut.pl;
-2024/2025;19;2024-12-06;20:30;piątek;Wisła Kraków;liga;2-0;11;24;6;29;RWRWP;8;11;2;83;14;255;;0;0;;2;0;;10,7;pochmurno;;;;;;;;2542;90minut.pl;
-2024/2025;21;2025-02-21;18:00;piątek;Górnik Łęczna;liga;2-1;9;28;6;33;RWPWR;8;9;37;8;0;167;;0;0;;-0,6;0;;14,1;częściowe zachmurzenie;;;;;;;;1630;90minut.pl;
-2024/2025;23;2025-03-09;12:00;niedziela;Kotwica Kołobrzeg;liga;2-2;7;34;15;19;PWRWW;10;5;;0;0;419;;0;0;;12,3;0;;4,3;pochmurno;;;;;;;;2582;90minut.pl;
-2024/2025;25;2025-03-29;17:30;sobota;Chrobry Głogów;liga;4-2;5;38;14;21;RWWRW;11;5;;0;0;343;;0;0;;12,5;0;;7,9;przeważnie bezchmurnie;;;;;;;;2427;90minut.pl;
-2024/2025;27;2025-04-09;20:30;środa;Pogoń Siedlce;liga;2-1;5;44;17;16;WRWWW;13;5;;0;0;88;;0;0;;6,1;0,1;;13,3;mżawka;;;;;;;;1567;90minut.pl;
-2024/2025;29;2025-04-19;19:30;sobota;Wisła Płock;liga;0-0;4;50;3;53;WWWWW;15;10;21;18;0;94;;1;0;;14,3;0;;4,4;przeważnie bezchmurnie;;;;;;;;3283;90minut.pl;
-2024/2025;31;2025-05-03;17:30;sobota;Stal Stalowa Wola;liga;2-3;6;52;18;20;WWWRR;11;4;55;4;0;200;Święto Konstytucji 3 Maja;0;0;;17,6;0;;3,2;częściowe zachmurzenie;;;;;;;;2940;90minut.pl;
-2024/2025;33;2025-05-17;17:30;sobota;ŁKS Łódź;liga;0-1;6;55;11;44;WRRPW;8;9;7;67;2;118;;0;0;;9;0,1;;9;mżawka;;;;;;;;3116;90minut.pl;
-2025/2026;2;2025-07-27;17:00;niedziela;GKS Tychy;liga;1-2;8;1;4;3;R;1;3;57;3;0;275;;0;1;wyjazd 20:15;21,4;0,8;;6,9;mżawka;;;;;;;;2516;90minut.pl;
-2025/2026;5;2025-08-15;20:30;piątek;Ruch Chorzów;liga;0-0;4;7;13;4;RPWW;7;4;5;78;13;259;Wniebowzięcie NMP;1;1;;26,8;0;;11,6;bezchmurnie;;;;;;;;3273;90minut.pl;
-2025/2026;6;2025-08-19;18:00;wtorek;Wieczysta Kraków;liga;1-6;5;8;3;10;RPWWR;8;10;87;1;0;255;;0;1;;22;0;;8,1;bezchmurnie;;;;;;;;2365;90minut.pl;
-2025/2026;8;2025-08-30;19:30;sobota;Pogoń Grodzisk Mazowiecki;liga;2-1;12;9;3;11;WWRPR;8;7;;0;0;30;;0;1;;21,6;0;;9,8;przeważnie bezchmurnie;;;;;;;;2111;90minut.pl;
-2025/2026;10;2025-09-20;19:30;sobota;Puszcza Niepołomice;liga;1-2;8;13;16;6;RPRWR;6;3;60;2;0;252;;0;0;wyjazd 20:15;21,4;0;;13,5;przeważnie bezchmurnie;;;;;;;;2360;90minut.pl;
-2025/2026;12;2025-10-03;20:30;piątek;Stal Rzeszów;liga;2-3;10;14;6;17;RWRPR;6;9;38;11;0;256;;0;0;;5,1;0;;4,1;częściowe zachmurzenie;;;;;;;;1688;90minut.pl;
-2025/2026;14;2025-10-25;19:30;sobota;Polonia Bytom;liga;2-1;13;14;6;21;RPRPP;2;8;18;35;2;256;;0;0;;8;0;;11,9;przeważnie bezchmurnie;;;;;;;;1984;90minut.pl;
-2025/2026;17;2025-11-23;19:30;niedziela;Odra Opole;liga;1-0;9;23;10;22;PPWWW;9;8;28;22;0;276;;0;0;;-1,8;0,1;;3,7;śnieg;;;;;;;;1620;90minut.pl;
-2025/2026;18;2025-11-29;19:30;sobota;Pogoń Siedlce;liga;2-0;8;26;12;22;PWWWW;12;7;;0;0;88;;0;0;;0,2;0;;4,4;pochmurno;;;;;;;;1295;90minut.pl;
-2025/2026;20;2026-02-08;12:00;niedziela;Stal Mielec;liga;5-2;9;30;17;13;WWWWR;13;2;17;30;2;221;;0;0;;-2,4;0,2;;12,1;śnieg;;;;;;;;1559;90minut.pl;
-2025/2026;21;2026-02-14;19:30;sobota;Znicz Pruszków;liga;0-0;5;33;15;17;WWWRW;13;7;;0;0;16;;0;0;;-3,9;0;;6,7;pochmurno;;;;;;;;1121;90minut.pl;
-2025/2026;24;2026-03-09;18:00;poniedziałek;ŁKS Łódź;liga;0-1;2;40;11;33;RWRWW;11;8;7;67;2;118;;0;0;;10,3;0;;10,1;bezchmurnie;;;;;;;;3240;90minut.pl;
-2025/2026;26;2026-03-21;19:30;sobota;Miedź Legnica;liga;1-1;6;40;8;38;RWWPP;7;7;63;2;0;353;;0;0;;6,4;0;;8,1;bezchmurnie;;;;;;;;2009;90minut.pl;
-2025/2026;28;2026-04-10;18:00;piątek;Śląsk Wrocław;liga;0-4;6;41;2;47;WPPRP;4;13;8;47;2;302;;0;0;;7,7;0;;9,4;pochmurno;;;;;;;;2950;90minut.pl;
-2025/2026;30;2026-04-25;19:30;sobota;Chrobry Głogów;liga;1-0;5;44;3;48;PRPPW;4;7;;0;0;343;;0;0;;14;0;;14,8;pochmurno;;;;;;;;2221;90minut.pl;
-2025/2026;32;2026-05-10;12:00;niedziela;Górnik Łęczna;liga;2-1;7;47;16;27;PPWWP;6;7;37;8;0;167;;0;0;wyjazd 17:30;17,2;0;;1,9;bezchmurnie;;;;;;;;3086;90minut.pl;
-2025/2026;33;2026-05-15;20:30;piątek;Wisła Kraków;liga;0-1;7;50;1;65;PWWPW;9;9;2;83;14;255;;0;0;;11,1;0;;7,4;pochmurno;;;;;;;;5226;90minut.pl;
-2026/2027;2;2026-08-01;15:30;sobota;Unia Skierniewice;liga;3-1;7;3;13;0;W;3;0;;0;0;67;;0;1;;28;0;;12,1;pochmurno;;;;;;;;2609;90minut.pl;
-2026/2027;3;2026-08-07;20:30;piątek;Ruch Chorzów;liga;1-1;4;6;16;0;WW;6;0;5;78;13;259;;0;1;;18,8;0;;11,2;bezchmurnie;;;;;;;;3333;90minut.pl;
-2026/2027;6;2026-08-29;15:30;sobota;Lechia Gdańsk;liga;2-4;4;10;16;4;WWRPW;10;4;13;33;0;281;;0;1;;21,8;0,2;;10,8;mżawka;;;;;;;;3448;90minut.pl;
-2026/2027;8;2026-09-11;18:00;piątek;Polonia Bytom;liga;2-2;6;10;14;7;RPWPP;4;4;18;35;2;256;;0;0;;13,5;0,5;;4,7;mżawka;;;;;;;;1860;90minut.pl;
-2026/2027;9;2026-09-19;15:30;sobota;Chrobry Głogów;liga;2-0;7;11;5;12;PWPPR;4;6;;0;0;343;;0;0;;20,2;0;;9,7;przeważnie bezchmurnie;;;;;;;;2074;90minut.pl;
-2026/2027;12;2026-10-23;18:00;piątek;Miedź Legnica;liga;1-1;2;20;8;17;PRWWW;10;4;63;2;0;353;;0;0;;10,1;0;;10,2;pochmurno;;;;;;;;2161;90minut.pl;
-2026/2027;15;2026-11-21;15:30;sobota;Stal Mielec;liga;1-1;1;25;11;19;WWRRW;11;10;17;30;2;221;;0;0;;2;0;;17,1;pochmurno;;;;;;;;3313;90minut.pl;
+﻿sezon;kolejka;mecz_data;mecz_godzina;dzien_tygodnia;przeciwnik;rozgrywki;wynik;poz_polonii;pkt_polonii;poz_rywala;pkt_rywala;forma_polonii_ost5;forma_polonii_pkt_ost5;forma_rywala_pkt_ost5;rywal_miejsce_wszech_czasow;rywal_sezony_ekstraklasa;rywal_tytuly_mistrza;odleglosc_km;swieto;dlugi_weekend;wakacje;legia_tego_dnia;temp_c;opad_mm;szansa_opadu_proc;wiatr_kmh;pogoda;pogoda_stan_na;pierwszy_odczyt;pierwszy_odczyt_czas;ostatni_wzrost_czas;godz_od_ostatniego_wzrostu_do_meczu;ostatni_odczyt;ostatni_odczyt_czas;frekwencja;frekwencja_zrodlo;mecz_url;kolejek_do_konca;strata_polonii_do_barazy;polonia_w_grze;rywal_w_grze;atrakcja;atrakcja_artykuly
+2023/2024;1;2023-07-22;20:00;sobota;GKS Tychy;liga;2-3;;;;;;0;0;57;3;0;275;;0;1;;17,4;0;;6,1;częściowe zachmurzenie;;;;;;;;2591;90minut.pl;;33;;0;0;0;
+2023/2024;2;2023-07-30;12:40;niedziela;Wisła Kraków;liga;2-3;13;0;10;1;P;0;1;2;83;14;255;;0;1;;23,8;0;;11,2;pochmurno;;;;;;;;4151;90minut.pl;;32;3;0;0;0;
+2023/2024;4;2023-08-14;18:00;poniedziałek;Miedź Legnica;liga;3-4;13;3;2;7;PPW;3;7;63;2;0;353;;0;1;;28,4;0;;11,6;częściowe zachmurzenie;;;;;;;;2157;90minut.pl;;30;2;0;0;0;
+2023/2024;6;2023-08-26;17:30;sobota;Motor Lublin;liga;0-1;11;6;5;10;PPWPW;6;10;33;12;0;155;;0;1;;25,7;0;;7,4;pochmurno;;;;;;;;2735;90minut.pl;;28;3;0;0;0;
+2023/2024;8;2023-09-16;15:00;sobota;Znicz Pruszków;liga;0-1;15;6;12;7;WPWPP;6;3;;0;0;16;;0;0;wyjazd 20:00;22;0;;20,2;bezchmurnie;;;;;;;;1721;90minut.pl;;26;7;0;0;0;
+2023/2024;10;2023-09-29;18:00;piątek;Podbeskidzie Bielsko-Biała;liga;2-0;16;7;13;9;WPPPR;4;6;42;6;0;303;;0;0;;20,3;0;;11,2;pochmurno;;;;;;;;1573;90minut.pl;;24;8;0;0;0;
+2023/2024;12;2023-10-31;18:00;wtorek;Lechia Gdańsk;liga;0-1;12;13;8;16;PRWWW;10;9;13;33;0;281;;0;0;;13,9;0,1;;15,1;mżawka;;;;;;;;1886;90minut.pl;;22;4;0;0;0;
+2023/2024;14;2023-11-04;20:00;sobota;Bruk-Bet Termalica Nieciecza;liga;1-1;11;16;9;19;RWWWP;10;8;45;5;0;234;;0;0;;6,7;0;;13,5;przeważnie bezchmurnie;;;;;;;;1453;90minut.pl;;20;6;0;0;0;
+2023/2024;17;2023-12-01;18:00;piątek;Stal Rzeszów;liga;2-2;13;18;10;21;WPRRP;5;8;38;11;0;256;;0;0;;-4,4;0;;9;pochmurno;;;;;;;;1452;90minut.pl;;17;8;0;0;0;
+2023/2024;20;2024-02-17;17:30;sobota;Arka Gdynia;liga;0-3;15;19;1;34;RPRPP;2;8;25;17;0;300;;0;0;;7;0;;19,4;pochmurno;;;;;;;;2200;90minut.pl;;14;12;0;0;1;Nowa odsłona programu KUMPLE Z TRYBUNY – runda wiosenna 2024
+2023/2024;22;2024-03-03;15:00;niedziela;Chrobry Głogów;liga;1-1;16;19;15;22;RPPPP;1;4;;0;0;343;;0;0;;11,9;0;;16,7;częściowe zachmurzenie;;;;;;;;2005;90minut.pl;;12;15;0;0;1;Kumple z Trybuny – nagrody za mecz z Arką Gdynia
+2023/2024;24;2024-03-15;18:00;piątek;Wisła Płock;liga;2-2;16;21;6;37;PPPRR;2;8;21;18;0;94;;0;0;;7,3;0;;15,3;pochmurno;;;;;;;;2142;90minut.pl;;10;16;0;1;1;Kumple z Trybuny – nagrody za mecz z Chrobrym Głogów | Informacje organizacyjne przed meczem z Wisłą Płock
+2023/2024;26;2024-04-08;18:00;poniedziałek;Resovia;liga;1-0;16;23;15;25;PRRRR;4;6;;0;0;256;;0;0;;21,1;0;;11,9;bezchmurnie;;;;;;;;2345;90minut.pl;;8;18;0;1;1;Informacje organizacyjne przed meczem z Resovią
+2023/2024;28;2024-04-19;18:00;piątek;Zagłębie Sosnowiec;liga;3-3;15;29;18;14;RRRWW;9;2;16;36;0;256;;0;0;;6,5;0,7;;10,2;mżawka;;;;;;;;1988;90minut.pl;;6;16;0;1;1;Kumple z Trybuny – nagrody za mecz z Resovią | Informacje organizacyjne przed meczem z Zagłębiem Sosnowiec
+2023/2024;30;2024-04-28;15:00;niedziela;GKS Katowice;liga;1-2;15;30;4;47;RWWRP;8;8;12;33;0;261;;0;0;wyjazd 15:00;21,9;0;;16,3;pochmurno;;;;;;;;2352;90minut.pl;;4;16;0;1;1;Informacje organizacyjne przed meczem z Zagłębiem Sosnowiec | Kumple z Trybuny – nagrody za mecz z Zagłębiem Sosnowiec | Informacje organizacyjne przed meczem z GKS-em Katowice
+2023/2024;32;2024-05-12;18:00;niedziela;Górnik Łęczna;liga;0-2;15;31;7;49;WRPPR;5;7;37;8;0;167;;0;0;wyjazd 17:30;16,6;0;;7,4;bezchmurnie;;;;;;;;2537;90minut.pl;;2;19;0;1;1;Zapraszamy na Dzień Dziecka podczas meczu z Odrą Opole! | LegalniBukmacherzy.pl partnerem spotkania Polonii z Górnikiem Łęczna | Informacje organizacyjne przed meczem z Górnikiem Łęczna
+2023/2024;33;2024-05-19;15:00;niedziela;Odra Opole;liga;1-1;15;31;9;49;RPPRP;2;9;28;22;0;276;Zielone Świątki;0;0;wyjazd 15:00;23,8;0;;8;pochmurno;;;;;;;;3287;90minut.pl;;1;20;0;1;1;LegalniBukmacherzy.pl partnerem spotkania Polonii z Górnikiem Łęczna | Informacje organizacyjne przed meczem z Górnikiem Łęczna | Mecz z Odrą Opole + Dzień Dziecka [WSZYSTKO CO MUSISZ WIEDZIEĆ] | Kumple z Trybuny – nagrody za mecz z Górnikiem Łęczna | Miasteczko INEA na meczu z Odrą Opole | Informac
+2024/2025;1;2024-07-19;18:00;piątek;Znicz Pruszków;liga;0-1;;;;;;0;0;;0;0;16;;0;1;;25,3;0;;8,9;bezchmurnie;;;;;;;;2346;90minut.pl;;33;;0;0;1;Informacje organizacyjne przed meczem ze Zniczem Pruszków
+2024/2025;3;2024-08-03;19:35;sobota;Arka Gdynia;liga;0-3;14;1;8;3;PR;1;3;25;17;0;300;;0;1;;21,1;0;;12,6;bezchmurnie;;;;;;;;1947;90minut.pl;;31;3;0;0;1;Kumple z Trybuny – nagrody za mecz ze Zniczem Pruszków
+2024/2025;5;2024-08-17;14:30;sobota;Miedź Legnica;liga;0-1;17;1;7;7;PRPP;1;7;63;2;0;353;;0;1;;31,7;0;;6,8;bezchmurnie;;;;;;;;1345;90minut.pl;;29;6;0;0;1;Moc atrakcji na meczu z Miedzią Legnica. Stoisko ze sprzętem wojskowym na dziedzińcu!
+2024/2025;7;2024-08-23;20:30;piątek;Warta Poznań;liga;2-0;18;1;15;4;RPPPP;1;4;23;22;2;277;;0;1;;19,5;0;;14,4;przeważnie bezchmurnie;;;;;;;;1480;90minut.pl;;27;10;0;0;1;Moc atrakcji na meczu z Miedzią Legnica. Stoisko ze sprzętem wojskowym na dziedzińcu!
+2024/2025;9;2024-09-14;17:00;sobota;Odra Opole;liga;3-0;13;7;12;8;PPPWW;6;5;28;22;0;276;;0;0;;18,5;2,1;;20,1;deszcz;;;;;;;;1988;90minut.pl;;25;5;0;0;1;Piknik rodzinny, zakończenie lata przełożony na mecz z Termalicą
+2024/2025;11;2024-09-29;14:30;niedziela;Bruk-Bet Termalica Nieciecza;liga;0-1;8;13;1;26;PWWWW;12;13;45;5;0;234;;0;0;;14,2;0;;17,7;przeważnie bezchmurnie;;;;;;;;2981;90minut.pl;;23;4;0;0;1;Kumple z Trybuny – nagrody za mecz z Odrą Opole | Pełna mobilizacja! Wszyscy na mecz! | Instrukcja jednorazowej zmiany miejsca dla karnetowiczów z trybuny Kamiennej
+2024/2025;13;2024-10-20;12:00;niedziela;GKS Tychy;liga;2-1;11;13;13;10;WWWPP;9;2;57;3;0;275;;0;0;;11,6;0;;10,2;pochmurno;;;;;;;;1827;90minut.pl;;21;7;0;0;1;POLONIJNY FESTIWAL PIWA PRZY K6
+2024/2025;15;2024-11-04;17:00;poniedziałek;Stal Rzeszów;liga;1-0;11;17;7;22;WPPWR;7;5;38;11;0;256;;0;0;;4,5;0;;8,5;przeważnie bezchmurnie;;;;;;;;1251;90minut.pl;;19;7;0;0;0;
+2024/2025;17;2024-11-24;14:30;niedziela;Ruch Chorzów;liga;1-0;11;21;5;28;PWRWR;8;15;5;78;13;259;;0;0;;2,3;0;;11;pochmurno;;;;;;;;4049;90minut.pl;;17;4;0;0;1;Urodzinowy konkurs Polonii Warszawa
+2024/2025;19;2024-12-06;20:30;piątek;Wisła Kraków;liga;2-0;11;24;6;29;RWRWP;8;11;2;83;14;255;;0;0;;2;0;;10,7;pochmurno;;;;;;;;2542;90minut.pl;;15;5;0;0;0;
+2024/2025;21;2025-02-21;18:00;piątek;Górnik Łęczna;liga;2-1;9;28;6;33;RWPWR;8;9;37;8;0;167;;0;0;;-0,6;0;;14,1;częściowe zachmurzenie;;;;;;;;1630;90minut.pl;;13;5;0;0;0;
+2024/2025;23;2025-03-09;12:00;niedziela;Kotwica Kołobrzeg;liga;2-2;7;34;15;19;PWRWW;10;5;;0;0;419;;0;0;;12,3;0;;4,3;pochmurno;;;;;;;;2582;90minut.pl;;11;0;0;0;1;Sprzedaż biletów na mecz z Kotwicą Kołobrzeg
+2024/2025;25;2025-03-29;17:30;sobota;Chrobry Głogów;liga;4-2;5;38;14;21;RWWRW;11;5;;0;0;343;;0;0;;12,5;0;;7,9;przeważnie bezchmurnie;;;;;;;;2427;90minut.pl;;9;-1;1;1;0;
+2024/2025;27;2025-04-09;20:30;środa;Pogoń Siedlce;liga;2-1;5;44;17;16;WRWWW;13;5;;0;0;88;;0;0;;6,1;0,1;;13,3;mżawka;;;;;;;;1567;90minut.pl;;7;-1;1;1;1;Kumple z Trybuny – nagrody i ranking po meczu z Chrobrym Głogów
+2024/2025;29;2025-04-19;19:30;sobota;Wisła Płock;liga;0-0;4;50;3;53;WWWWW;15;10;21;18;0;94;;1;0;;14,3;0;;4,4;przeważnie bezchmurnie;;;;;;;;3283;90minut.pl;;5;-1;1;1;1;Kumple z Trybuny – nagrody i ranking po meczu z Pogonią Siedlce
+2024/2025;31;2025-05-03;17:30;sobota;Stal Stalowa Wola;liga;2-3;6;52;18;20;WWWRR;11;4;55;4;0;200;Święto Konstytucji 3 Maja;0;0;;17,6;0;;3,2;częściowe zachmurzenie;;;;;;;;2940;90minut.pl;;3;0;1;1;1;Majówka w Warszawie na Stadionie Polonii
+2024/2025;33;2025-05-17;17:30;sobota;ŁKS Łódź;liga;0-1;6;55;11;44;WRRPW;8;9;7;67;2;118;;0;0;;9;0,1;;9;mżawka;;;;;;;;3116;90minut.pl;;1;0;1;0;0;
+2025/2026;2;2025-07-27;17:00;niedziela;GKS Tychy;liga;1-2;8;1;4;3;R;1;3;57;3;0;275;;0;1;wyjazd 20:15;21,4;0,8;;6,9;mżawka;;;;;;;;2516;90minut.pl;;32;2;0;0;1;Atrakcje dla najmłodszych na meczu z GKS-em Tychy. Zapraszamy do Strefy Zabaw Jaguarzycy Beaty
+2025/2026;5;2025-08-15;20:30;piątek;Ruch Chorzów;liga;0-0;4;7;13;4;RPWW;7;4;5;78;13;259;Wniebowzięcie NMP;1;1;;26,8;0;;11,6;bezchmurnie;;;;;;;;3273;90minut.pl;;29;0;0;0;0;
+2025/2026;6;2025-08-19;18:00;wtorek;Wieczysta Kraków;liga;1-6;5;8;3;10;RPWWR;8;10;87;1;0;255;;0;1;;22;0;;8,1;bezchmurnie;;;;;;;;2365;90minut.pl;;28;0;0;0;0;
+2025/2026;8;2025-08-30;19:30;sobota;Pogoń Grodzisk Mazowiecki;liga;2-1;12;9;3;11;WWRPR;8;7;;0;0;30;;0;1;;21,6;0;;9,8;przeważnie bezchmurnie;;;;;;;;2111;90minut.pl;;26;1;0;0;0;
+2025/2026;10;2025-09-20;19:30;sobota;Puszcza Niepołomice;liga;1-2;8;13;16;6;RPRWR;6;3;60;2;0;252;;0;0;wyjazd 20:15;21,4;0;;13,5;przeważnie bezchmurnie;;;;;;;;2360;90minut.pl;;24;0;0;0;1;Pożegnanie lata 2025 na meczu Polonia Warszawa – Puszcza Niepołomice
+2025/2026;12;2025-10-03;20:30;piątek;Stal Rzeszów;liga;2-3;10;14;6;17;RWRPR;6;9;38;11;0;256;;0;0;;5,1;0;;4,1;częściowe zachmurzenie;;;;;;;;1688;90minut.pl;;22;3;0;0;1;Kulisy Polonia Warszawa – Puszcza Niepołomice (1:2)
+2025/2026;14;2025-10-25;19:30;sobota;Polonia Bytom;liga;2-1;13;14;6;21;RPRPP;2;8;18;35;2;256;;0;0;;8;0;;11,9;przeważnie bezchmurnie;;;;;;;;1984;90minut.pl;;20;7;0;0;1;Sobota pełna wrażeń – informacje organizacyjne przed meczem Polonia W. – Polonia B.
+2025/2026;17;2025-11-23;19:30;niedziela;Odra Opole;liga;1-0;9;23;10;22;PPWWW;9;8;28;22;0;276;;0;0;;-1,8;0,1;;3,7;śnieg;;;;;;;;1620;90minut.pl;;17;1;0;0;0;
+2025/2026;18;2025-11-29;19:30;sobota;Pogoń Siedlce;liga;2-0;8;26;12;22;PWWWW;12;7;;0;0;88;;0;0;;0,2;0;;4,4;pochmurno;;;;;;;;1295;90minut.pl;;16;1;0;0;1;Czwarte zwycięstwo z rzędu dla Czarnych Koszul!
+2025/2026;20;2026-02-08;12:00;niedziela;Stal Mielec;liga;5-2;9;30;17;13;WWWWR;13;2;17;30;2;221;;0;0;;-2,4;0,2;;12,1;śnieg;;;;;;;;1559;90minut.pl;;14;0;0;0;0;
+2025/2026;21;2026-02-14;19:30;sobota;Znicz Pruszków;liga;0-0;5;33;15;17;WWWRW;13;7;;0;0;16;;0;0;;-3,9;0;;6,7;pochmurno;;;;;;;;1121;90minut.pl;;13;-1;0;0;0;
+2025/2026;24;2026-03-09;18:00;poniedziałek;ŁKS Łódź;liga;0-1;2;40;11;33;RWRWW;11;8;7;67;2;118;;0;0;;10,3;0;;10,1;bezchmurnie;;;;;;;;3240;90minut.pl;;10;-3;1;1;0;
+2025/2026;26;2026-03-21;19:30;sobota;Miedź Legnica;liga;1-1;6;40;8;38;RWWPP;7;7;63;2;0;353;;0;0;;6,4;0;;8,1;bezchmurnie;;;;;;;;2009;90minut.pl;;8;0;1;1;0;
+2025/2026;28;2026-04-10;18:00;piątek;Śląsk Wrocław;liga;0-4;6;41;2;47;WPPRP;4;13;8;47;2;302;;0;0;;7,7;0;;9,4;pochmurno;;;;;;;;2950;90minut.pl;;6;0;1;1;1;Masa atrakcji na meczu ze Śląskiem Wrocław. Poznaj szczegóły | Informacje organizacyjne przed meczem Polonia Warszawa – Śląsk Wrocław
+2025/2026;30;2026-04-25;19:30;sobota;Chrobry Głogów;liga;1-0;5;44;3;48;PRPPW;4;7;;0;0;343;;0;0;;14;0;;14,8;pochmurno;;;;;;;;2221;90minut.pl;;4;-1;1;1;0;
+2025/2026;32;2026-05-10;12:00;niedziela;Górnik Łęczna;liga;2-1;7;47;16;27;PPWWP;6;7;37;8;0;167;;0;0;wyjazd 17:30;17,2;0;;1,9;bezchmurnie;;;;;;;;3086;90minut.pl;;2;0;1;1;1;Cała Akademia na K6! | Informacja organizacyjne przed meczem z Górnikiem Łęczna | Niedziela na K6. Do Warszawy przyjeżdża Górnik Łęczna
+2025/2026;33;2026-05-15;20:30;piątek;Wisła Kraków;liga;0-1;7;50;1;65;PWWPW;9;9;2;83;14;255;;0;0;;11,1;0;;7,4;pochmurno;;;;;;;;5226;90minut.pl;;1;0;1;1;1;Cała Akademia na K6! | Informacja organizacyjne przed meczem z Górnikiem Łęczna | Niedziela na K6. Do Warszawy przyjeżdża Górnik Łęczna | Galeria z meczu Polonia Warszawa – Górnik Łęczna cz. 1
+2026/2027;2;2026-08-01;15:30;sobota;Unia Skierniewice;liga;3-1;7;3;13;0;W;3;0;;0;0;67;;0;1;;28;0;;12,1;pochmurno;;;;;;;;2609;90minut.pl;;32;0;0;0;0;
+2026/2027;3;2026-08-07;20:30;piątek;Ruch Chorzów;liga;1-1;4;6;16;0;WW;6;0;5;78;13;259;;0;1;;18,8;0;;11,2;bezchmurnie;;;;;;;;3333;90minut.pl;;31;-2;0;0;0;
+2026/2027;6;2026-08-29;15:30;sobota;Lechia Gdańsk;liga;2-4;4;10;16;4;WWRPW;10;4;13;33;0;281;;0;1;;21,8;0,2;;10,8;mżawka;;;;;;;;3448;90minut.pl;;28;-1;0;0;1;Pożegnanie Lata na K6. Sprawdź atrakcje na meczu z Lechią Gdańsk
+2026/2027;8;2026-09-11;18:00;piątek;Polonia Bytom;liga;2-2;6;10;14;7;RPWPP;4;4;18;35;2;256;;0;0;;13,5;0,5;;4,7;mżawka;;;;;;;;1860;90minut.pl;;26;0;0;0;0;
+2026/2027;9;2026-09-19;15:30;sobota;Chrobry Głogów;liga;2-0;7;11;5;12;PWPPR;4;6;;0;0;343;;0;0;;20,2;0;;9,7;przeważnie bezchmurnie;;;;;;;;2074;90minut.pl;;25;1;0;0;0;
+2026/2027;12;2026-10-23;18:00;piątek;Miedź Legnica;liga;1-1;2;20;8;17;PRWWW;10;4;63;2;0;353;;0;0;;10,1;0;;10,2;pochmurno;;;;;;;;2161;90minut.pl;;22;-2;0;0;0;
+2026/2027;15;2026-11-21;15:30;sobota;Stal Mielec;liga;1-1;1;25;11;19;WWRRW;11;10;17;30;2;221;;0;0;;2;0;;17,1;pochmurno;;;;;;;;3313;90minut.pl;;19;-3;0;0;1;Kapela Sztajer zagra na obchodach 115-lecia Polonii Warszawa! | Igor Jaszczuk wystąpi na murawie przed jubileuszowym meczem 115-lecia Polonii Warszawa! | 115 lat Polonii Warszawa. Kup bilet i świętuj z nami 21 listopada! | Świętujemy 115 lat Polonii Warszawa na meczu ze Stalą Mielec
+2026/2027;17;2026-12-06;12:00;niedziela;Podbeskidzie Bielsko-Biała;liga;;1;29;14;19;RRWRW;9;8;42;6;0;303;;0;0;;-0,6;0;2;3,6;pochmurno;prognoza 2026-12-01 21:53:57;;;;;;;;;;17;-5;0;0;1;Tak świętowaliśmy 115 lat Polonii Warszawa! | Kulisy meczu ze Stalą Mielec
+2026/2027;18;2026-12-13;14:30;niedziela;Puszcza Niepołomice;liga;;1;29;16;17;RRWRW;9;8;60;2;0;252;;0;0;;1,2;0,1;26;13;mżawka;prognoza 2026-12-01 21:53:57;;;;;;;;;;16;-5;0;0;0;
