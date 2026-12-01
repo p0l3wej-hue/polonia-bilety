@@ -1,0 +1,3 @@
+﻿czas_prognozy;etap;mecz_data;mecz_godzina;przeciwnik;godz_do_meczu;prognoza;prognoza_glowna;prognoza_kamienna;prognoza_goscie;prognoza_suma_trybun;temp_c;pogoda;sprzedane_teraz;pula_teraz;meczow_w_modelu;wersja_modelu;frekwencja;blad;blad_suma_trybun
+2026-12-01 23:08:54;T-7d;2026-12-06;12:00;Podbeskidzie Bielsko-Biała;108,9;2196;1419;638;81;2138;-0,6;pochmurno;;;58;"2026-12-01: 7 czynników (log renoma, pozycja, temp., sezon, stawka x2, atrakcja); trybuny 4 czynniki";;;
+2026-12-01 23:08:54;dzienna;2026-12-13;14:30;Puszcza Niepołomice;279,4;2038;1332;587;25;1944;1,2;mżawka;;;58;"2026-12-01: 7 czynników (log renoma, pozycja, temp., sezon, stawka x2, atrakcja); trybuny 4 czynniki";;;
