@@ -17,8 +17,9 @@ Co 3 godziny (i od razu, gdy na stronie pojawi się nowy mecz) skrypt dociąga k
   - święta, długie weekendy, wakacje szkolne
   - pogodę na godzinę meczu z Open-Meteo (prognoza, a po meczu wartości rzeczywiste)
 
-Historia poprzednich sezonów: polonia_historia.py (uruchamiany jednorazowo) -> polonia_historia_mecze.csv
-w tym samym układzie kolumn co polonia_mecze.csv.
+Raz na dobę: polonia_historia_mecze.csv – wszystkie mecze domowe Polonii w I lidze od 2023/24
+(rozegrane z frekwencją + zaplanowane w bieżącym sezonie bez frekwencji), układ kolumn jak polonia_mecze.csv.
+Ręcznie: python polonia_historia.py
 
 Tryby:
   python polonia_bilety.py                 -> jeden pomiar (dla Harmonogramu zadań)
@@ -68,6 +69,18 @@ MECZE_CSV = DANE_DIR / "polonia_mecze.csv"
 TABELA_HIST_CSV = DANE_DIR / "polonia_tabela_historia.csv"
 RENOMA_CSV = DANE_DIR / "renoma_klubow.csv"
 MIASTA_CSV = DANE_DIR / "miasta_klubow.csv"
+KLIMAT_CSV = DANE_DIR / "klimat_konwiktorska.csv"
+HISTORIA_CSV = DANE_DIR / "polonia_historia_mecze.csv"
+ARCHIWUM_CSV = DANE_DIR / "kspolonia_artykuly.csv"
+ARCHIWUM_OD = dt.date(2023, 6, 1)  # starszych artykułów nie pobieramy
+HISTORIA_CO_GODZIN = 24
+# Sezony do historii: (strona I ligi, strona Ekstraklasy z tego samego sezonu) na 90minut.pl. Ostatni = bieżący.
+SEZONY_HISTORIA = [
+    ("http://www.90minut.pl/liga/1/liga12905.html", "http://www.90minut.pl/liga/1/liga12904.html"),  # 2023/2024
+    ("http://www.90minut.pl/liga/1/liga13483.html", "http://www.90minut.pl/liga/1/liga13482.html"),  # 2024/2025
+    ("http://www.90minut.pl/liga/1/liga14073.html", "http://www.90minut.pl/liga/1/liga14072.html"),  # 2025/2026
+    (LIGA_90MINUT_URL, EKSTRAKLASA_90MINUT_URL),                                                     # bieżący
+]
 STAN_JSON = DANE_DIR / "polonia_stan.json"
 DEBUG_HTML = DANE_DIR / "polonia_debug_ostatni.html"
 LOG = DANE_DIR / "polonia_bilety.log"
@@ -76,6 +89,8 @@ KOLUMNY = ["czas_pobrania", "czas_utc", "mecz_data", "mecz_godzina", "przeciwnik
            "sprzedane", "pojemnosc", "mecz_url"]
 KOLUMNY_POSTY = ["czas_publikacji", "czas_wykrycia", "o_biletach", "o_atrakcjach", "tytul", "kategorie", "link"]
 KOLUMNY_MIASTA = ["klub", "miasto", "lat", "lon"]
+KOLUMNY_ARCHIWUM = ["czas_publikacji", "tytul", "kategorie", "o_biletach", "o_atrakcjach", "o_kibicach_gosci", "link", "tekst"]
+KOLUMNY_KLIMAT = ["miesiac", "godzina", "temp_c", "opad_mm", "wiatr_kmh"]
 KOLUMNY_TABELA = ["stan_na", "poz", "druzyna", "mecze", "pkt", "z", "r", "p", "bramki"]
 KOLUMNY_RENOMA = ["miejsce", "klub", "sezony", "tytuly", "mecze", "punkty", "stan_na"]
 KOLUMNY_MECZE = [
@@ -87,6 +102,8 @@ KOLUMNY_MECZE = [
     "temp_c", "opad_mm", "szansa_opadu_proc", "wiatr_kmh", "pogoda", "pogoda_stan_na",
     "pierwszy_odczyt", "pierwszy_odczyt_czas", "ostatni_wzrost_czas", "godz_od_ostatniego_wzrostu_do_meczu",
     "ostatni_odczyt", "ostatni_odczyt_czas", "frekwencja", "frekwencja_zrodlo", "mecz_url",
+    # stawka meczu i atrakcje (dodane na końcu, żeby nie przesuwać starszych kolumn)
+    "kolejek_do_konca", "strata_polonii_do_barazy", "polonia_w_grze", "rywal_w_grze", "atrakcja", "atrakcja_artykuly",
 ]
 
 DNI = ["poniedziałek", "wtorek", "środa", "czwartek", "piątek", "sobota", "niedziela"]
@@ -106,8 +123,12 @@ RE_GODZINA = re.compile(r"\b(\d{1,2}:\d{2})\b")
 RE_LINK = re.compile(r"\[\[LINK:([^\]]+)\]\]")
 STOP_PRZECIWNIK = re.compile(r"\[\[LINK:|DZIE[ŃN] MECZOWY|Kup bilet|MECZ (?:DOMOWY|WYJAZDOWY)", re.IGNORECASE)
 RE_BILETY = re.compile(r"bilet|karnet|wej[śs]ci[óo]wk|sprzeda[żz]", re.IGNORECASE)
-RE_ATRAKCJE = re.compile(r"piknik|festiwal|urodzin|jubileusz|atrakcj|koncert|pokaz|dzie[ńn] (?:dziecka|kibica)|rodzinn|promocj",
-                         re.IGNORECASE)
+RE_ATRAKCJE = re.compile(
+    r"piknik|festiwal|urodzin|jubileusz|atrakcj|koncert|pokaz\w* (?:sztuczn|ogni|laser|dron)|"
+    r"dzie[ńn] (?:dziecka|kibica|rodziny)|otwart\w* stadion|kumple z trybun|promocj\w* (?:bilet|cenow)|"
+    r"bilet\w* za (?:złotówkę|1 zł|darmo)|wst[ęe]p (?:wolny|bezpłatny|darmowy)|darmow\w* (?:wej|bilet)",
+    re.IGNORECASE)
+RE_KIBICE_GOSCI = re.compile(r"kibic\w* gości|sektor\w* gości|kibic\w* przyjezdn|kibic\w* gosci|sektor\w* gosci", re.IGNORECASE)
 RE_SEZON = re.compile(r"(20\d\d)/(20\d\d)")
 RE_KOLEJKA = re.compile(r"Kolejka\s+(\d{1,2})\b")
 RE_WIERSZ_TABELI = re.compile(
@@ -540,6 +561,194 @@ def pogoda_na_godzine(pogoda: dict, start: dt.datetime) -> dict | None:
     return pogoda.get(godzina.strftime("%Y-%m-%dT%H:%M"))
 
 
+def klimat(teraz: dt.datetime) -> dict:
+    """Średnia wieloletnia pogoda przy stadionie: {(miesiąc, godzina): {...}} – dla meczów poza zasięgiem prognozy.
+    Liczona raz w roku z archiwum Open-Meteo (5 ostatnich pełnych lat), zapisywana w klimat_konwiktorska.csv."""
+    dane = czytaj_csv(KLIMAT_CSV)
+    if not dane or KLIMAT_CSV.stat().st_mtime < (teraz - dt.timedelta(days=365)).timestamp():
+        y = teraz.year
+        url = (f"https://archive-api.open-meteo.com/v1/archive?latitude={STADION_LAT}&longitude={STADION_LON}"
+               f"&start_date={y - 5}-01-01&end_date={y - 1}-12-31&hourly={_GODZINOWE}&timezone=Europe%2FWarsaw")
+        h = json.loads(pobierz(url))["hourly"]
+        sumy: dict = {}
+        for i, t in enumerate(h["time"]):
+            if h["temperature_2m"][i] is None:
+                continue
+            k = (int(t[5:7]), int(t[11:13]))
+            a = sumy.setdefault(k, [0, 0.0, 0.0, 0.0])
+            a[0] += 1
+            a[1] += h["temperature_2m"][i]
+            a[2] += h["precipitation"][i] or 0
+            a[3] += h["wind_speed_10m"][i] or 0
+        dane = [{"miesiac": m, "godzina": g, "temp_c": round(a[1] / a[0], 1), "opad_mm": round(a[2] / a[0], 2),
+                 "wiatr_kmh": round(a[3] / a[0], 1)} for (m, g), a in sorted(sumy.items())]
+        zapisz_csv_calosc(KLIMAT_CSV, KOLUMNY_KLIMAT, dane)
+        log(f"Policzono średnią wieloletnią pogodę ({y - 5}–{y - 1})")
+    return {(int(r["miesiac"]), int(r["godzina"])): {"temp_c": float(r["temp_c"]), "opad_mm": float(r["opad_mm"]),
+                                                    "wiatr_kmh": float(r["wiatr_kmh"])} for r in dane}
+
+
+# ================================================================ archiwum artykułów kspolonia.pl (atrakcje, kibice gości)
+def _artykul_z_item(item, tz) -> dict | None:
+    from email.utils import parsedate_to_datetime
+    link = (item.findtext("link") or "").strip()
+    if not link:
+        return None
+    tytul = (item.findtext("title") or "").strip().replace(";", ",")
+    kategorie = ", ".join(c.text.strip() for c in item.findall("category") if c.text).replace(";", ",")
+    tresc_html = " ".join(filter(None, [item.findtext("description"),
+                                        item.findtext("{http://purl.org/rss/1.0/modules/content/}encoded")]))
+    tekst = html_na_tekst(tresc_html, linki=False)
+    try:
+        pub = parsedate_to_datetime(item.findtext("pubDate") or "")
+        pub = pub.astimezone(tz) if tz else pub.astimezone()
+    except Exception:
+        return None
+    caly = f"{tytul} {tekst}"
+    return {"czas_publikacji": czas_txt(pub), "tytul": tytul, "kategorie": kategorie,
+            "o_biletach": 1 if RE_BILETY.search(caly) else 0,
+            "o_atrakcjach": 1 if RE_ATRAKCJE.search(caly) else 0,
+            "o_kibicach_gosci": 1 if RE_KIBICE_GOSCI.search(caly) else 0,
+            "link": link, "tekst": tekst[:700].replace(";", ",")}
+
+
+def aktualizuj_archiwum(max_stron: int = 5, przerwa_s: float = 1.0) -> list[dict]:
+    """Dopisuje nowe artykuły z kanału RSS (strona po stronie, od najnowszych) do kspolonia_artykuly.csv.
+    Zatrzymuje się na stronie bez nowych wpisów albo po dojściu do ARCHIWUM_OD. Zwraca całe archiwum."""
+    import xml.etree.ElementTree as ET
+    archiwum = czytaj_csv(ARCHIWUM_CSV)
+    znane = {a["link"] for a in archiwum}
+    tz = _strefa_warszawa()
+    nowe: list[dict] = []
+    for strona in range(1, max_stron + 1):
+        url = FEED_URL if strona == 1 else f"{FEED_URL}?paged={strona}"
+        try:
+            kanal = ET.fromstring(pobierz(url, proby=1).encode("utf-8"))
+        except Exception:
+            break  # koniec archiwum (404) albo chwilowy błąd – dokończymy następnym razem
+        arty = [a for a in (_artykul_z_item(i, tz) for i in kanal.iter("item")) if a]
+        if not arty:
+            break
+        swieze = [a for a in arty if a["link"] not in znane]
+        nowe += swieze
+        znane |= {a["link"] for a in swieze}
+        najstarszy = min(a["czas_publikacji"] for a in arty)
+        if not swieze or najstarszy[:10] < ARCHIWUM_OD.isoformat():
+            break
+        time.sleep(przerwa_s)
+    if nowe:
+        nowe = [a for a in nowe if a["czas_publikacji"][:10] >= ARCHIWUM_OD.isoformat()]
+        nowe.sort(key=lambda a: a["czas_publikacji"])
+        dopisz_csv(ARCHIWUM_CSV, KOLUMNY_ARCHIWUM, nowe)
+        log(f"Archiwum artykułów: +{len(nowe)} (łącznie {len(archiwum) + len(nowe)})")
+    return archiwum + nowe
+
+
+def atrakcje_meczu(archiwum: list[dict], rywal: str, start: dt.datetime, dni: int = 10) -> tuple[int, str]:
+    """Artykuły o atrakcjach/promocjach opublikowane w ciągu `dni` dni przed rozpoczęciem meczu,
+    które dotyczą tego meczu (nazwa rywala albo słowo „mecz” w tytule/treści)."""
+    od, do = czas_txt(start - dt.timedelta(days=dni)), czas_txt(start)
+    tok = tokeny(rywal)
+    tytuly = []
+    for a in archiwum:
+        if not (od <= a.get("czas_publikacji", "") < do) or str(a.get("o_atrakcjach")) != "1":
+            continue
+        tekst = normuj(f"{a.get('tytul', '')} {a.get('tekst', '')}")
+        if (tok and any(t in tekst for t in tok)) or "mecz" in tekst:
+            tytuly.append(a.get("tytul", ""))
+    return (1 if tytuly else 0), " | ".join(tytuly)[:300]
+
+
+def generuj_historie(teraz: dt.datetime | None = None, przerwa_s: float = 3, stron_archiwum: int = 5) -> int:
+    """Wszystkie mecze domowe Polonii z sezonów SEZONY_HISTORIA -> polonia_historia_mecze.csv.
+    Rozegrane: z frekwencją. Nierozegrane (bieżący sezon): bez frekwencji – to wiersze do prognozy.
+    Zwraca liczbę zapisanych meczów (0 = nic nie zapisano)."""
+    teraz = teraz or teraz_lokalnie()
+    renoma = wczytaj_renome(teraz)
+    miasta = wczytaj_miasta()
+    try:
+        klim = klimat(teraz)
+    except Exception as e:
+        log(f"HISTORIA: BŁĄD średniej wieloletniej pogody: {e}")
+        klim = {}
+    try:
+        prognoza = pobierz_pogode()
+    except Exception as e:
+        log(f"HISTORIA: BŁĄD prognozy pogody: {e}")
+        prognoza = {}
+    try:
+        archiwum = aktualizuj_archiwum(stron_archiwum)
+    except Exception as e:
+        log(f"HISTORIA: BŁĄD archiwum artykułów: {e}")
+        archiwum = czytaj_csv(ARCHIWUM_CSV)
+    wiersze: list[dict] = []
+    teraz_n = teraz.replace(tzinfo=None)
+    for url_ligi, url_ekstra in SEZONY_HISTORIA:
+        try:
+            sezon = parsuj_sezon(pobierz(url_ligi))
+        except Exception as e:
+            log(f"HISTORIA: BŁĄD sezonu {url_ligi}: {e}")
+            continue
+        time.sleep(przerwa_s)
+        try:
+            legia = terminy_legii(parsuj_sezon(pobierz(url_ekstra)))
+        except Exception as e:
+            log(f"HISTORIA: BŁĄD Ekstraklasy {url_ekstra}: {e}")
+            legia = None
+        time.sleep(przerwa_s)
+
+        nasza = dopasuj(NASZA_DRUZYNA, sezon["druzyny"])
+        domowe = [m for m in sezon["mecze"] if m["gosp"] == nasza]
+        rozegrane = [m for m in domowe if m["bg"] is not None]
+        pogoda = {}
+        if rozegrane:
+            try:
+                pogoda = pobierz_pogode_okres(min(m["data"] for m in rozegrane), max(m["data"] for m in rozegrane))
+            except Exception as e:
+                log(f"HISTORIA: BŁĄD pogody {sezon['sezon']}: {e}")
+        przyszle = 0
+        for mecz in domowe:
+            zagrany = mecz["bg"] is not None
+            if not zagrany and mecz["start"] < teraz_n - dt.timedelta(days=1):
+                continue  # mecz przełożony / bez wyniku w przeszłości – pomijamy
+            start = mecz["start"] if mecz["godz"] else mecz["start"].replace(hour=18)
+            w = {k: "" for k in KOLUMNY_MECZE}
+            w.update({"mecz_data": mecz["data"], "mecz_godzina": mecz["godz"], "przeciwnik": mecz["gosc"],
+                      "dzien_tygodnia": DNI[mecz["start"].weekday()]})
+            w.update(kontekst_ligowy(sezon, mecz["gosc"], mecz["data"], mecz["start"] if zagrany else teraz_n))
+            uzupelnij_staly_kontekst(w, mecz["start"], renoma, miasta, legia)
+            w["atrakcja"], w["atrakcja_artykuly"] = atrakcje_meczu(archiwum, mecz["gosc"], start)
+            p = pogoda_na_godzine(pogoda if zagrany else prognoza, start)
+            if p:
+                w.update(p)
+                if not zagrany:
+                    w["pogoda_stan_na"] = "prognoza " + czas_txt(teraz)
+            elif not zagrany:
+                godz = (start + dt.timedelta(minutes=30)).hour
+                if (k := klim.get((start.month, godz))):
+                    w.update(k)
+                    w["pogoda"] = "średnia wieloletnia"
+                    w["pogoda_stan_na"] = "średnia wieloletnia"
+            for k in ("temp_c", "opad_mm", "wiatr_kmh"):
+                w[k] = liczba_pl(w[k])
+            if not zagrany:
+                for k in ("wynik", "frekwencja", "frekwencja_zrodlo"):
+                    w[k] = ""
+                przyszle += 1
+            wiersze.append(w)
+        log(f"HISTORIA: {sezon['sezon']} – {len(rozegrane)} rozegranych meczów domowych "
+            f"({sum(1 for m in rozegrane if m['widzow'])} z frekwencją), {przyszle} zaplanowanych")
+    if not wiersze:
+        log("HISTORIA: nic nie pobrano – plik bez zmian")
+        return 0
+    # rozegrane najpierw (po dacie), potem zaplanowane (po dacie) – arkusz Excela tego wymaga
+    wiersze.sort(key=lambda w: (w["frekwencja"] == "", w["mecz_data"], w["mecz_godzina"]))
+    zapisz_csv_calosc(HISTORIA_CSV, KOLUMNY_MECZE, wiersze)
+    zapisz_miasta(miasta)
+    log(f"HISTORIA: zapisano {len(wiersze)} meczów do {HISTORIA_CSV.name}")
+    return len(wiersze)
+
+
 # ================================================================ kontekst: sezon z 90minut.pl (terminarz, wyniki, widzowie)
 def parsuj_sezon(html: str) -> dict:
     """Z jednej strony sezonu na 90minut.pl: tabela, lista drużyn i wszystkie mecze
@@ -643,6 +852,22 @@ def kontekst_ligowy(sezon: dict, rywal: str, data_iso: str, start: dt.datetime |
                 w["poz_polonii"], w["pkt_polonii"] = t["poz"], t["pkt"]
             if t["druzyna"] == ich:
                 w["poz_rywala"], w["pkt_rywala"] = t["poz"], t["pkt"]
+    # stawka meczu: walka o awans / baraże / utrzymanie w końcówce sezonu
+    kolejek_lacznie = 2 * (len(druzyny) - 1)
+    if row and row["kolejka"]:
+        w["kolejek_do_konca"] = kolejek_lacznie - row["kolejka"]
+    pkt = {t["druzyna"]: t["pkt"] for t in tab}
+    pkt_poz = {t["poz"]: t["pkt"] for t in tab}
+    if any(t["mecze"] for t in tab) and nasza and 6 in pkt_poz:
+        koncowka = w.get("kolejek_do_konca", "") != "" and w["kolejek_do_konca"] <= 10
+        w["strata_polonii_do_barazy"] = pkt_poz[6] - pkt[nasza]
+        w["polonia_w_grze"] = 1 if koncowka and pkt_poz[6] - pkt[nasza] <= 6 else 0
+        if ich:
+            strefa_spadkowa = pkt_poz.get(len(druzyny) - 2, 0)  # pierwsze miejsce spadkowe (16. przy 18 drużynach)
+            w["rywal_w_grze"] = 1 if koncowka and (pkt_poz[6] - pkt[ich] <= 6 or pkt[ich] - strefa_spadkowa <= 3) else 0
+    else:
+        w["polonia_w_grze"] = 0
+        w["rywal_w_grze"] = 0
     if nasza:
         w["forma_polonii_ost5"], w["forma_polonii_pkt_ost5"] = forma(sezon["mecze"], nasza, start)
     if ich:
@@ -835,6 +1060,11 @@ def _dociagnij_kontekst(stan: dict, mecze: dict, teraz: dt.datetime) -> None:
 
     renoma = wczytaj_renome(teraz)
     miasta = wczytaj_miasta()
+    try:
+        archiwum = aktualizuj_archiwum(3)
+    except Exception as e:
+        log(f"BŁĄD archiwum artykułów: {e}")
+        archiwum = czytaj_csv(ARCHIWUM_CSV)
 
     pogoda = None
     if any((s := start_meczu(m, tz)) and teraz < s + dt.timedelta(hours=3) for m in mecze.values()):
@@ -849,6 +1079,8 @@ def _dociagnij_kontekst(stan: dict, mecze: dict, teraz: dt.datetime) -> None:
         if sezon:
             m.update(kontekst_ligowy(sezon, m.get("przeciwnik", ""), m.get("mecz_data", ""), naiwny))
         uzupelnij_staly_kontekst(m, naiwny, renoma, miasta, legia)
+        if naiwny:
+            m["atrakcja"], m["atrakcja_artykuly"] = atrakcje_meczu(archiwum, m.get("przeciwnik", ""), naiwny)
         if pogoda and start and teraz < start + dt.timedelta(hours=3):
             p = pogoda_na_godzine(pogoda, start)
             if p:
@@ -856,6 +1088,14 @@ def _dociagnij_kontekst(stan: dict, mecze: dict, teraz: dt.datetime) -> None:
                 m["pogoda_stan_na"] = czas_txt(teraz)
 
     zapisz_miasta(miasta)
+
+    ostatnio = z_txt(stan.get("historia_ostatnio", ""), tz)
+    if not ostatnio or teraz - ostatnio >= dt.timedelta(hours=HISTORIA_CO_GODZIN):
+        try:
+            if generuj_historie(teraz):
+                stan["historia_ostatnio"] = czas_txt(teraz)
+        except Exception as e:
+            log(f"BŁĄD historii: {e}")
 
 
 def eksportuj_mecze(mecze: dict, csv_path: Path, tz) -> None:

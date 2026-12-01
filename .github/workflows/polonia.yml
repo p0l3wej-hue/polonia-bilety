@@ -1,9 +1,15 @@
-# GitHub Actions: co 15 min uruchamia polonia_bilety.py i zapisuje dane do folderu data/ w repozytorium.
+# GitHub Actions: pomiar licznika biletów Polonii co 15 minut, zapis do folderu data/.
+# Plik musi leżeć w repozytorium pod ścieżką: .github/workflows/polonia.yml
+#
+# Jak to działa: jedno uruchomienie trwa ok. 5,5 godziny i samo robi pomiar co 15 minut
+# (o :00, :15, :30, :45), zapisując każdy pomiar od razu do repozytorium.
+# Harmonogram co godzinę tylko pilnuje, żeby po zakończeniu jednego przebiegu od razu ruszył następny
+# (czekający przebieg jest jeden, kolejne GitHub oznacza jako „cancelled” – to normalne).
 name: Polonia bilety
 
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "7 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -16,22 +22,26 @@ concurrency:
 jobs:
   pomiar:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - name: Pomiar
+      - name: Pomiary co 15 minut przez ok. 5,5 godziny
         env:
           TZ: Europe/Warsaw
           POLONIA_DANE: data
-        run: python polonia_bilety.py
-      - name: Zapis do repozytorium
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
-          git add data/
-          git commit -m "Pomiar $(TZ=Europe/Warsaw date +'%Y-%m-%d %H:%M')" || exit 0
-          git pull --rebase
-          git push
+          KONIEC=$(( $(date +%s) + 330*60 ))
+          while [ "$(date +%s)" -lt "$KONIEC" ]; do
+            python polonia_bilety.py || echo "Pomiar nieudany"
+            git add data/
+            if git commit -q -m "Pomiar $(date +'%Y-%m-%d %H:%M')"; then
+              git pull -q --rebase || git rebase --abort
+              git push -q || echo "Push nieudany - zapisze sie przy nastepnym pomiarze"
+            fi
+            sleep $(( 900 - $(date +%s) % 900 ))
+          done
