@@ -1182,6 +1182,11 @@ def jeden_pomiar(csv_path: Path, posty_csv: Path | None = None, kontekst: bool =
             aktualizuj_kontekst(csv_path, dane, wymus_kontekst)
         except Exception as e:
             log(f"BŁĄD kontekstu: {e}")
+        try:  # archiwum prognoz (raz na dobę + 7 dni, 3 dni, 1 dzień i 3 godziny przed meczem)
+            import polonia_prognozy
+            polonia_prognozy.aktualizuj_archiwum_prognoz(teraz)
+        except Exception as e:
+            log(f"BŁĄD archiwum prognoz: {e}")
     return ok
 
 
