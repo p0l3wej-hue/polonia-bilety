@@ -14,12 +14,12 @@
    "rywal_miejsce_wszech_czasow": "24",
    "rywal_sezony_ekstraklasa": "12",
    "rywal_tytuly_mistrza": "1",
-   "temp_c": -2.0,
+   "temp_c": -2.3,
    "opad_mm": 0.0,
    "szansa_opadu_proc": 0,
-   "wiatr_kmh": 8.6,
-   "pogoda": "pochmurno",
-   "pogoda_stan_na": "2026-12-02 01:00:01",
+   "wiatr_kmh": 10.1,
+   "pogoda": "przeważnie bezchmurnie",
+   "pogoda_stan_na": "2026-12-02 04:00:01",
    "sezon": "2026/2027",
    "forma_polonii_ost5": "RRWRW",
    "forma_polonii_pkt_ost5": 9,
@@ -34,7 +34,7 @@
    "atrakcja_artykuly": "Kapela Sztajer zagra na obchodach 115-lecia Polonii Warszawa! | Igor Jaszczuk wystąpi na murawie przed jubileuszowym meczem 115-lecia Polonii Warszawa!"
   }
  },
- "kontekst_ostatnio": "2026-12-02 01:00:01",
+ "kontekst_ostatnio": "2026-12-02 04:00:01",
  "tabela_podpis": "Polonia Warszawa|16|29;ŁKS Łódź|16|29;Bruk-Bet Termalica Nieciecza|16|26;Lechia Gdańsk|16|25;Warta Poznań|16|25;Miedź Legnica|16|24;Arka Gdynia|16|24;Polonia Bytom|16|24;Stal Mielec|16|23;Ruch Chorzów|16|22;Pogoń Grodzisk Mazowiecki|16|21;Stal Rzeszów|16|21;Pogoń Siedlce|16|20;Podbeskidzie Bielsko-Biała|16|19;Unia Skierniewice|16|18;Puszcza Niepołomice|16|17;Chrobry Głogów|16|15;Odra Opole|16|12",
  "historia_ostatnio": "2026-12-02 01:00:01"
 }
