@@ -37,12 +37,13 @@ jobs:
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
           KONIEC=$(( $(date +%s) + 330*60 ))
           while [ "$(date +%s)" -lt "$KONIEC" ]; do
+            # zawsze startuj od aktualnego stanu repozytorium – bez tego jeden konflikt blokował wszystkie kolejne zapisy
+            timeout 120 git fetch -q origin main && git reset -q --hard origin/main
             # limity czasu: zawieszone pobieranie albo git nie zatrzyma całego przebiegu
             timeout 600 python polonia_bilety.py || echo "Pomiar nieudany lub przerwany po 10 min"
             git add data/
             if git commit -q -m "Pomiar $(date +'%Y-%m-%d %H:%M')"; then
-              timeout 120 git pull -q --rebase || git rebase --abort
-              timeout 120 git push -q || echo "Push nieudany - zapisze sie przy nastepnym pomiarze"
+              timeout 120 git push -q || { echo "Push nieudany - ponawiam po synchronizacji"; timeout 120 git pull -q --rebase -X theirs && timeout 120 git push -q || git rebase --abort; }
             fi
             sleep $(( 900 - $(date +%s) % 900 ))
           done
