@@ -62,15 +62,15 @@
    "legia_tego_dnia": "",
    "atrakcja": 1,
    "atrakcja_artykuly": "Mikołajki na K6. Świąteczne atrakcje dla całych rodzin przed meczem Polonii Warszawa z Podbeskidziem",
-   "temp_c": 2.3,
+   "temp_c": 2.1,
    "opad_mm": 0.0,
    "szansa_opadu_proc": 2,
-   "wiatr_kmh": 7.9,
+   "wiatr_kmh": 8.6,
    "pogoda": "pochmurno",
-   "pogoda_stan_na": "2026-12-04 20:30:03"
+   "pogoda_stan_na": "2026-12-04 23:30:03"
   }
  },
- "kontekst_ostatnio": "2026-12-04 20:30:03",
- "tabela_podpis": "Polonia Warszawa|16|29;ŁKS Łódź|16|29;Miedź Legnica|17|27;Bruk-Bet Termalica Nieciecza|16|26;Lechia Gdańsk|16|25;Warta Poznań|16|25;Arka Gdynia|16|24;Polonia Bytom|16|24;Stal Mielec|16|23;Ruch Chorzów|16|22;Pogoń Grodzisk Mazowiecki|16|21;Stal Rzeszów|16|21;Pogoń Siedlce|17|20;Podbeskidzie Bielsko-Biała|16|19;Unia Skierniewice|16|18;Puszcza Niepołomice|16|17;Chrobry Głogów|16|15;Odra Opole|16|12",
+ "kontekst_ostatnio": "2026-12-04 23:30:03",
+ "tabela_podpis": "Polonia Warszawa|16|29;ŁKS Łódź|16|29;Miedź Legnica|17|27;Bruk-Bet Termalica Nieciecza|16|26;Arka Gdynia|17|25;Lechia Gdańsk|16|25;Warta Poznań|16|25;Polonia Bytom|16|24;Stal Mielec|17|24;Ruch Chorzów|16|22;Pogoń Grodzisk Mazowiecki|16|21;Stal Rzeszów|16|21;Pogoń Siedlce|17|20;Podbeskidzie Bielsko-Biała|16|19;Unia Skierniewice|16|18;Puszcza Niepołomice|16|17;Chrobry Głogów|16|15;Odra Opole|16|12",
  "historia_ostatnio": "2026-12-04 05:00:02"
 }
