@@ -101,13 +101,13 @@
    "atrakcja_artykuly": "",
    "temp_c": -1.4,
    "opad_mm": 0.0,
-   "szansa_opadu_proc": 13,
+   "szansa_opadu_proc": 12,
    "wiatr_kmh": 19.1,
    "pogoda": "pochmurno",
-   "pogoda_stan_na": "2026-12-07 09:45:03"
+   "pogoda_stan_na": "2026-12-07 12:45:03"
   }
  },
- "kontekst_ostatnio": "2026-12-07 09:45:03",
+ "kontekst_ostatnio": "2026-12-07 12:45:03",
  "tabela_podpis": "Polonia Warszawa|17|30;ŁKS Łódź|17|30;Miedź Legnica|17|27;Bruk-Bet Termalica Nieciecza|16|26;Arka Gdynia|17|25;Warta Poznań|17|25;Lechia Gdańsk|17|25;Polonia Bytom|16|24;Stal Rzeszów|17|24;Stal Mielec|17|24;Ruch Chorzów|17|22;Pogoń Grodzisk Mazowiecki|17|21;Podbeskidzie Bielsko-Biała|17|20;Puszcza Niepołomice|17|20;Pogoń Siedlce|17|20;Unia Skierniewice|17|19;Chrobry Głogów|17|18;Odra Opole|17|15",
  "historia_ostatnio": "2026-12-07 06:45:02"
 }
