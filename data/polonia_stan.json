@@ -101,15 +101,15 @@
    "legia_tego_dnia": "",
    "atrakcja": 0,
    "atrakcja_artykuly": "",
-   "temp_c": -0.2,
+   "temp_c": -0.0,
    "opad_mm": 0.0,
    "szansa_opadu_proc": 4,
    "wiatr_kmh": 9.7,
    "pogoda": "pochmurno",
-   "pogoda_stan_na": "2026-12-12 04:00:02"
+   "pogoda_stan_na": "2026-12-12 07:00:02"
   }
  },
- "kontekst_ostatnio": "2026-12-12 04:00:02",
+ "kontekst_ostatnio": "2026-12-12 07:00:02",
  "tabela_podpis": "Polonia Warszawa|17|30;ŁKS Łódź|17|30;Miedź Legnica|18|28;Bruk-Bet Termalica Nieciecza|17|27;Arka Gdynia|18|25;Warta Poznań|17|25;Lechia Gdańsk|17|25;Polonia Bytom|17|25;Stal Rzeszów|17|24;Stal Mielec|17|24;Ruch Chorzów|17|22;Pogoń Grodzisk Mazowiecki|17|21;Podbeskidzie Bielsko-Biała|18|21;Puszcza Niepołomice|17|20;Pogoń Siedlce|17|20;Unia Skierniewice|17|19;Chrobry Głogów|17|18;Odra Opole|18|18",
  "historia_ostatnio": "2026-12-11 09:30:03"
 }
