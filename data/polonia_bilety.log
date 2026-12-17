@@ -1698,3 +1698,9 @@
 2026-12-17 12:45:02  BŁĄD parsowania: Nie znaleziono licznika 'X/Y sprzedanych biletów' na stronie. (HTML zapisany w polonia_debug_ostatni.html)
 2026-12-17 13:00:02  BŁĄD parsowania: Nie znaleziono licznika 'X/Y sprzedanych biletów' na stronie. (HTML zapisany w polonia_debug_ostatni.html)
 2026-12-17 13:15:02  BŁĄD parsowania: Nie znaleziono licznika 'X/Y sprzedanych biletów' na stronie. (HTML zapisany w polonia_debug_ostatni.html)
+2026-12-17 13:30:02  BŁĄD parsowania: Nie znaleziono licznika 'X/Y sprzedanych biletów' na stronie. (HTML zapisany w polonia_debug_ostatni.html)
+2026-12-17 13:30:14  HISTORIA: 2023/2024 – 17 rozegranych meczów domowych (17 z frekwencją), 0 zaplanowanych
+2026-12-17 13:30:24  HISTORIA: 2024/2025 – 17 rozegranych meczów domowych (17 z frekwencją), 0 zaplanowanych
+2026-12-17 13:30:34  HISTORIA: 2025/2026 – 17 rozegranych meczów domowych (17 z frekwencją), 0 zaplanowanych
+2026-12-17 13:30:44  HISTORIA: 2026/2027 – 9 rozegranych meczów domowych (9 z frekwencją), 0 zaplanowanych
+2026-12-17 13:30:44  HISTORIA: zapisano 60 meczów do polonia_historia_mecze.csv
