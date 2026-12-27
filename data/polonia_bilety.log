@@ -2745,3 +2745,4 @@
 2026-12-27 20:46:16  HISTORIA: 2025/2026 – 17 rozegranych meczów domowych (17 z frekwencją), 0 zaplanowanych
 2026-12-27 20:47:05  HISTORIA: 2026/2027 – 9 rozegranych meczów domowych (9 z frekwencją), 0 zaplanowanych
 2026-12-27 20:47:05  HISTORIA: zapisano 60 meczów do polonia_historia_mecze.csv
+2026-12-27 21:00:02  BŁĄD parsowania: Nie znaleziono licznika 'X/Y sprzedanych biletów' na stronie. (HTML zapisany w polonia_debug_ostatni.html)
